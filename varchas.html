@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{
+  dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),
+  scrolled: false,
+  mobileMenu: false,
+  progress: 0
+}" :class="{'dark':dark}" x-init="
+  $watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+  window.addEventListener('scroll', () => {
+    scrolled = window.scrollY > 20;
+    progress = Math.min(100, Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100));
+  }, { passive: true });
+" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Novu — SaaS Dashboard redesign case study by Eliott. How a full UX overhaul reduced cognitive load by 40% and improved trial-to-paid conversion."/>
+  <meta name="author" content="Eliott"/>
+  <meta property="og:title" content="Novu — SaaS Dashboard · Case Study by Eliott"/>
+  <meta property="og:type" content="article"/>
+  <title>Casestudy - Varchas - Elevating the Premium Whisky Digital Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <link href="css/casestudy.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+          colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+        }
+      }
+    }
+  </script>
+
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+
+  <!-- Reading progress bar -->
+  <div class="progress-bar" :style="`width:${progress}%`" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- === NAV === -->
+  <header class="fixed top-0.5 left-0 right-0 z-50 transition-all duration-300"
+    :class="scrolled ? 'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight z-10">
+        <span class="text-zinc-900 dark:text-white text-accent">Kaliprasad</span><span> Portfolio</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
+        <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
+        <li><a href="projects.html" class="nav-link text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="index.html#reviews" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="s==='reviews'?'on !text-zinc-900 dark:!text-white':''">Reviews</a></li>
+        <li><a href="blog.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button @click="dark=!dark"
+          class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          :aria-label="dark ? 'Light mode' : 'Dark mode'">
+          <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <a href="resume/Kaliprasaad-UX.pdf" class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors" target="_blank">
+          Download Resume <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
+          <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div x-show="mobileMenu" x-cloak
+      x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium" role="list">
+        <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="blog.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Blog</a></li>
+        <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!--  CASE STUDY HEADER -->
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+
+        <!-- Back link -->
+        <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent transition-colors mb-8">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+          Back to projects
+        </a>
+
+        <!-- Tags + date -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Figma</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Wireframe</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Design System</span>
+          <span class="text-xs text-zinc-400 ml-1">2019 | 10 weeks (2 Versions)</span>
+        </div>
+
+        <h1 class="reveal font-display font-bold text-4xl md:text-5xl lg:text-6xl text-zinc-900 dark:text-white leading-tight mb-6">
+          Varchas - Elevating the Premium Whisky Digital Experience
+        </h1>
+
+        <!-- <p class="reveal d1 text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-4xl">
+          The Varchas website redesign transformed an outdated, visually complex platform into a modern, premium digital experience. By improving navigation, information architecture, visual hierarchy, product discovery, and purchasing journeys, the redesign aims to enhance usability, strengthen brand identity, increase customer engagement, drive conversions, and support business growth through online sales and retail partnerships.
+        </p> -->
+
+        <!-- Meta row -->
+        <div class="reveal d2 grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Client</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">V2soft Pvt Ltd</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Individual Contributor <br /> Global UX Designer</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Timeline</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Jul 2019 - Sept 2019</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Deliverables</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">UX Audit, Content Strategy, Search & Filter UX, IA, Search & Filter UX</p>
+          </div>
+        </div>
+      </header>
+
+      <!--  HERO IMAGE  -->
+      <div class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="reveal photo-frame w-full h-72 md:h-[480px] rounded-3xl banner">
+          <img src="images/varchas-banner.png" class="banner" alt="Varchas - Elevating the Premium Whisky Digital Experience" loading="eager"/>
+        </div>
+      </div>
+
+      <!-- RESULTS BANNER -->
+      <div class="max-w-4xl mx-auto px-6 mb-16">
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">-15%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Purchase Journey Abandonment</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">30%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Product Discovery</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">+20%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">User Engagement</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">+25%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Purchase CTA Clicks</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ARTICLE BODY ═══ -->
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>The brief</h2>
+        <p>Varchas is a premium American whiskey brand focused on delivering a distinctive digital brand experience. The project aimed to redesign its website to strengthen brand positioning, simplify product discovery, improve purchase journeys, and drive customer engagement and retail growth.</p>
+        <p>I led the end-to-end UX strategy and design process, from stakeholder alignment and UX research to information architecture, wireframing, prototyping, and design delivery. Focused on aligning user needs with business objectives, optimizing conversion journeys, and creating a scalable, user-centered digital experience.</p>
+        <p>The redesigned experience aimed to strengthen brand credibility, reduce purchasing friction, and improve product discoverability. Strategic UX enhancements supported higher customer engagement, increased purchase intent, improved retailer visibility, and long-term business growth.</p>
+
+      </div>
+
+      <!-- Challenges and Solutions -->
+
+      <div class="max-w-5xl mx-auto mb-12 challanges-solutions prose-cs">
+        <div class="heading-row">
+          <div class="heading">Challenges</div>
+          <div class="heading">Solutions</div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Disconnected Customer Journeys Leading to Missed Conversion and Revenue Opportunities
+          </div>
+          <div class="Solutions">
+            Strategically Connected Touchpoints Across Product Discovery, Brand Education and Purchase Intent
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Low Customer Engagement and Limited Opportunities to Build Long-Term Brand Loyalty
+          </div>
+          <div class="Solutions">
+            Engaging Content Experiences Through Whiskey Journals, Cocktail Recipes and Brand Stories
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Difficulty Discovering Relevant News, Journals and Upcoming Brand Events
+          </div>
+          <div class="Solutions">
+            Categorized Content Experience with Featured Stories, Event Filters and Structured Article Cards
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Visibility of Business Partnership Opportunities for Retailers and Hospitality Partners
+          </div>
+          <div class="Solutions">
+            Dedicated B2B Inquiry Pathways with Prominent Sales Contact Actions and Simplified Business Enquiries
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Unclear Customer Journeys Between Brand Discovery and Purchase Decisions
+          </div>
+          <div class="Solutions">
+            Strategically Connected Touchpoints Across Product Discovery, Brand Education and Purchase Intent
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Opportunities to Convert Website Visitors into Potential Business Leads
+          </div>
+          <div class="Solutions">
+            Strategically Positioned Contact CTAs and Simplified Enquiry Journeys for B2B Customers
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited B2B Lead Generation Opportunities Restricting Retail Partnerships and Market Expansion
+          </div>
+          <div class="Solutions">
+            Strategically Positioned Contact CTAs and Simplified Enquiry Journeys for Business Partners
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+
+        <!-- <blockquote>
+          <p>Overcoming complex navigation, outdated visuals, poor content hierarchy, fragmented purchase journeys, and limited product discoverability while strengthening brand identity and business conversions.</p>
+        </blockquote> -->
+
+        <h2>Discovery & research</h2>
+        <h3>User interviews</h3>
+        <p>
+          Conducted user interviews to understand customer expectations, product discovery challenges, purchasing behavior, and perceptions of premium whiskey brands. The research focused on identifying usability barriers, building customer trust, and uncovering opportunities to improve engagement, purchase intent, and business growth.
+        </p>
+        <p><b>7 Key User Research Insights</b></p>
+   
+        <ul>
+          <li>Difficult Product Discovery: Visitors may struggle to locate whiskey products and understand their unique characteristics.</li>
+          <li>Complex Navigation Experience: Decorative elements and competing content may make it difficult to identify primary navigation actions.</li>
+          <li>Limited Purchase Journey Clarity: Customers may be uncertain about where and how to purchase Varchas whiskey.</li>
+          <li>Weak Information Hierarchy: Dense content and competing visuals may make it challenging to identify important brand and product information.</li>
+          <li>Inefficient Retailer Discovery: Customers may find it time-consuming to compare nearby retailers and identify suitable purchasing locations.</li>
+          <li>Limited Brand Story Engagement: Visitors may overlook the brand's heritage, craftsmanship, and recognition because of competing visual elements.</li>
+          <li>Low Visibility of Business Partnership Opportunities: Retailers and hospitality partners may struggle to identify the appropriate contact pathway for business inquiries.</li>
+        </ul>
+
+        <h3>Heuristic audit</h3>
+        <p>
+          Conducted a heuristic evaluation of the existing Varchas website using Nielsen's 10 usability principles to identify navigation challenges, inconsistent interaction patterns, weak visual hierarchy, and conversion friction. The audit highlighted opportunities to improve content discoverability, product exploration, purchase journeys, and brand consistency while aligning UX improvements with business objectives.
+        </p>
+
+      </div>
+
+      <!-- Full-width image -->
+      <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="https://images.unsplash.com/photo-1581472723648-909f4851d4ae?w=1200&q=80" alt="Existing dashboard audit — heuristic violations mapped" loading="lazy"/>
+        </div>
+        <!-- <p class="img-caption">Existing dashboard with heuristic violations annotated during the audit phase.</p> -->
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Design strategy</h2>
+        <p>
+          Developed a business-driven UX strategy aligning user needs with Varchas's premium brand identity. Simplified navigation, enhanced product discovery, optimized purchase journeys, and strengthened brand storytelling. Prioritized retailer visibility, responsive accessibility, and scalable design patterns to reduce user friction, increase engagement, improve conversion opportunities, and support customer acquisition, brand credibility, and long-term business growth.
+        </p>
+
+        <h2>Strategic Prioritization</h2>
+        <p>
+          Prioritized UX improvements based on user research, business objectives, usability challenges, and potential ROI. Focused on high-impact opportunities that simplify product discovery, optimize purchase journeys, strengthen premium brand positioning, and improve retailer engagement while balancing user value, technical feasibility, and business growth.
+        </p>
+        <p>Key Strategic Priorities</p>
+        <ul>
+          <li>Simplify Navigation & Information Architecture - I restructured navigation and content hierarchy to make whiskey products, brand stories, news, and events easier to discover.</li>
+          <li>Improve Event & Content Discoverability - I introduced News, Journal, and Event category filters, featured content, and structured article cards to simplify content exploration.</li>
+          <li>Strengthen Conversion-Focused User Journeys - I prioritized contextual CTAs and clearer pathways connecting product discovery, event exploration, retailer search, and purchasing.</li>
+          <li>Elevate Premium Brand Experience - I refined typography, spacing, imagery, and the black-and-gold visual language to establish a more consistent and sophisticated interface.</li>
+          <li>Optimize Retailer Discovery & Business Leads - I simplified store listings, introduced clearer location-based information, and emphasized dedicated sales inquiry actions.</li>
+          <li>Establish Scalable Design & Performance Measurement: I defined consistent UI patterns and proposed measurable KPIs for event engagement, product discovery, CTA interactions, and purchase journeys.</li>
+        </ul>      
+        <p>These are suggested priorities based on the audit, rather than a documented implementation sequence.</p>
+      </div>
+
+      
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Process</h2>
+        <h3>Week 1-4 | Information architecture</h3>
+        <p>
+          Restructured the website's information architecture based on user research, business priorities, and content hierarchy. Simplified navigation, organized product categories, and optimized pathways for product exploration, purchasing, and retailer discovery to reduce user friction, improve content discoverability, and support engagement and conversion opportunities.
+        </p>
+
+      </div>
+
+      <!-- Process steps -->
+      <div class="max-w-4xl mx-auto px-6 mb-12">
+        <div class="reveal space-y-4">
+          <!-- Step -->
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">1</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Discover &amp; Research</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Analyzed the Varchas whiskey website to identify challenges in product exploration, whiskey information, purchase pathways, and retailer discovery. Evaluated premium whiskey competitors, customer expectations, and brand storytelling to uncover UX opportunities that strengthen purchase confidence and business growth.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: UX audit findings, competitor analysis, user journey maps, product discovery insights, purchasing pain points, and prioritized UX opportunities.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">2</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Analyze &amp; Define</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Synthesized Varchas website research to identify key friction points in whiskey discovery, product information, purchase CTAs, and store navigation. Defined UX priorities to simplify customer journeys, strengthen premium brand storytelling, and improve purchase intent and retailer engagement.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Research synthesis, problem statements, user pain-point mapping, journey analysis, UX opportunity matrix, prioritized feature requirements, and success metrics aligned with brand engagement, product discovery, and conversion goals.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">3</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Ideate &amp; Structure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Restructured Varchas's website navigation and content hierarchy to simplify whiskey exploration, highlight product details, and clarify purchase and retailer pathways. Developed user flows and wireframes integrating premium brand storytelling with conversion-focused interactions.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Revised sitemap, information architecture, product discovery flows, purchase and store locator journeys, content hierarchy, low-fidelity wireframes, and CTA placement strategy to improve usability, brand engagement, and purchase opportunities.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">4</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Design &amp; Prototype</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Designed high-fidelity, responsive interfaces for Varchas, combining premium whiskey storytelling with intuitive product exploration. Refined product pages, purchase CTAs, and retailer discovery journeys to strengthen brand identity, user engagement, and purchase confidence.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: High-fidelity UI designs, interactive Figma prototypes, responsive layouts, redesigned product pages, optimized purchase CTAs, retailer locator interfaces, reusable UI components, and visual design guidelines.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">5</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Validate &amp; Refine</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Evaluated Varchas's redesigned product pages, whiskey exploration flows, purchase CTAs, and retailer discovery experience to identify usability friction. Refined navigation, content clarity, and responsive interactions to strengthen purchase confidence and brand engagement.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Usability evaluation findings, prototype feedback, prioritized usability issues, refined user flows, optimized CTA placements, responsive design improvements, and updated high-fidelity prototypes.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">6</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Handoff &amp; Measure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Prepared Varchas's responsive website designs for development, ensuring consistent product pages, purchase CTAs, and retailer discovery experiences. Defined KPIs to track whiskey exploration, customer engagement, purchase intent, and retailer interactions against business goals</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Developer-ready Figma files, annotated UI specifications, responsive design guidelines, reusable components, interaction documentation, QA checklist, and KPI measurement framework covering product discovery, purchase CTA clicks, engagement, and store locator usage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second full-width image -->
+      <!-- <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="images/icx-new-screen.png" alt="High-fidelity Figma screens — new dashboard layout" loading="lazy"/>
+        </div>
+         <p class="img-caption">Final hi-fi screens showing the redesigned sidebar, dashboard home, and notification workflow builder.</p> 
+      </div> -->
+
+      <!-- Before / After split -->
+      <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="reveal grid md:grid-cols-2 gap-4 image-comparison-outer">
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://xd.adobe.com/view/c99801b3-657f-4a99-bf55-37bb86dad6b0-9ccb/" target="_blank">
+                <img src="images/varchas-old.png" alt="Varchas - Elevating the Premium Whisky Digital Experience" loading="lazy"/>
+              </a>
+              
+            </div>
+            <p class="img-caption mt-2">Varchas - Pre-Redesign Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/design/rMUPaeVjLPYIjFMANlO3VO/Varchas?node-id=0-1&t=9E65QeKCNBpCU2oC-1" target="_blank">
+                <img src="images/varchas-new.png" alt="Varchas - Elevating the Premium Whisky Digital Experience" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption mt-2">Varchas - Redesigned Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-16 prose-cs">
+
+        <h2>Key design decisions</h2>
+        <h3>Simplified Navigation & Information Architecture</h3>
+        <p>
+          Restructured product navigation to help visitors explore Varchas whiskey collections, understand product differences, and access relevant details with fewer interactions.
+          <br />
+          <b>Expected impact:</b> Faster product discovery, increased product engagement, and stronger purchase intent
+        </p>
+        
+
+        <h3>Premium Product Storytelling</h3>
+        <p>
+          Integrated immersive product imagery, craftsmanship narratives, and brand heritage to communicate Varchas's premium positioning throughout the digital experience.
+          <br />
+          <b>Expected impact:</b> Stronger brand differentiation, customer trust, and emotional engagement.
+        </p>
+
+        <h3>Conversion-Focused Purchase Journey</h3>
+        <p>
+          Introduced prominent purchase CTAs and clearer pathways from whiskey product pages to available purchasing options.
+          <br />
+          <b>Expected impact:</b> Reduced purchase friction, higher CTA engagement, and improved conversion opportunities.
+        </p>
+
+        <h3>Enhanced Product Information Hierarchy</h3>
+        <p>
+          Organized tasting notes, whiskey characteristics, product imagery, and essential details into scannable sections to support informed purchase decisions.
+          <br />
+          <b>Expected impact:</b> Improved product understanding, purchase confidence, and deeper product exploration.
+        </p>
+
+        <h3>Streamlined Retailer Discovery</h3>
+        <p>
+          Prioritized store locator access and simplified retailer search pathways to help customers find where Varchas whiskey is available.
+          <br />
+          <b>Expected impact:</b> Increased retailer interactions, potential store visits, and offline sales opportunities.
+        </p>
+
+        <h3>Mobile-First Responsive Experience</h3>
+        <p>
+          Optimized navigation, product layouts, imagery, and purchase interactions across mobile, tablet, and desktop devices.
+          <br />
+          <b>Expected impact:</b> Improved mobile usability, broader customer reach, and reduced journey abandonment.
+        </p>
+
+        <h2>Results</h2>
+        <p>
+          I transformed the Varchas website into a premium, user-centric digital experience by strategically improving information architecture, navigation, visual hierarchy, and conversion pathways. My design decisions established clearer product discovery, streamlined purchasing journeys, improved event engagement, and stronger retail visibility, creating measurable opportunities for customer acquisition, brand credibility, and sustainable business growth.
+        </p>
+        
+        <ul>
+          <li><strong>Improved Product Discovery & Engagement:</strong> Simplified navigation and restructured product information to make whiskey products easier to explore.</li>
+          <li><strong>Optimized Purchase Conversion Opportunities:</strong> Introduced contextual purchase actions and separated online purchasing options to reduce decision-making friction.</li>
+          <li><strong>Strengthened Premium Brand Positioning:</strong> Established a refined visual identity through consistent typography, premium imagery, purposeful whitespace, and structured storytelling.</li>
+          <li><strong>Enhanced News & Events Engagement:</strong> Introduced category filters, featured stories, and structured content cards to simplify event discovery and content exploration.</li>
+          <li><strong>Streamlined Retailer Discovery & Business Partnerships:</strong> Redesigned retailer listings with location search, distance indicators, and clearer directions while highlighting B2B inquiry opportunities.</li>
+          <li><strong>Established a Scalable & Consistent Design Experience:</strong> Standardized typography, buttons, spacing, content layouts, and reusable interaction patterns across the website.</li>
+        </ul>
+
+        <blockquote>
+          <p>"I approached every design decision with a business-first mindset, turning complex user experiences into intuitive customer journeys. By reducing friction across product discovery, online purchasing, and retailer engagement, I created opportunities for higher conversions, stronger customer relationships, and long-term business growth."</p>
+        </blockquote>
+
+        <h2>Reflections</h2>
+        <p>The Varchas website redesign reinforced my belief that effective UX design goes beyond visual aesthetics to create meaningful business value. I focused on transforming complex navigation, fragmented purchase journeys, and inconsistent content hierarchy into a cohesive premium experience. Every design decision was guided by user needs, brand positioning, and opportunities to improve product discovery, customer engagement, and conversions.</p>
+        <p>A key learning was the importance of balancing premium brand storytelling with usability and commercial objectives. Simplifying interactions, prioritizing relevant content, and establishing scalable design patterns helped create a stronger foundation for growth. This project strengthened my approach to strategic design leadership, demonstrating how thoughtful UX decisions can connect customer experiences with long-term business goals.</p>
+
+        <hr/>
+        <p><em>Interested in a similar engagement? <a href="index.html#contact">Get in touch</a> — I'm available for new projects.</em></p>
+
+      </div>
+    </article>
+
+    <!-- ═══ MORE PROJECTS ═══ -->
+    <section class="bg-zinc-50 dark:bg-zinc-900/50 py-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white">More projects</h2>
+          <a href="projects.html" class="text-sm font-medium text-accent nav-link hidden md:block">View all →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/Stratasys-Event.png" alt="Stratasys Event - Redesigning the Digital Event Experience" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="syss-event.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Stratasys Event - Redesigning the Digital Event Experience</h3>
+              </a>
+              <a href="syss-event.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/MRM-Thumb.png" alt="Crafting a Premium Digital Experience for Shankar Distillers" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="mrm.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">MRM - Redefining the Carbon Circular Economy Experience</h3>
+              </a>
+              <a href="mrm.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/Eduflow-thumb.png" alt="Bloom — E-commerce" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+              </div>
+              <a href="eduflow.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">EduPilot - Transforming Education Management Through Digital Experience</h3>
+              </a>
+              <a href="eduflow.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="text-center mt-8 md:hidden">
+          <a href="projects.html" class="text-sm font-medium text-accent">View all projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <p class="text-xs font-medium text-accent tracking-widest uppercase mb-4">Ready to start?</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-4">Got a similar project?</h2>
+            <p class="text-zinc-400 max-w-md mx-auto mb-8">I'm available for new projects. Tell me about what you're building and let's see if we're a good fit.</p>
+            <a href="index.html#contact" class="inline-flex items-center gap-2 btn-primary bg-accent text-white font-medium px-8 py-3.5 rounded-full hover:bg-accent-light transition-colors">
+              Start a project →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="border-t border-zinc-100 dark:border-zinc-900">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-zinc-400">&copy; <span id="yr"></span> Kaliprasaad Portfolio. All rights reserved. </p>
+      <!--Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" class="font-bold">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" class="font-bold">ThemeWagon</a></p> -->
+    <p class="text-xs text-zinc-500">Built with
+      <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Tailwind CSS</a>
+      &amp;
+      <a href="https://alpinejs.dev" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Alpine.js</a>
+    </p>
+  </div>
+</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

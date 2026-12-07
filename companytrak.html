@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{
+  dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),
+  scrolled: false,
+  mobileMenu: false,
+  progress: 0
+}" :class="{'dark':dark}" x-init="
+  $watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+  window.addEventListener('scroll', () => {
+    scrolled = window.scrollY > 20;
+    progress = Math.min(100, Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100));
+  }, { passive: true });
+" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Novu — SaaS Dashboard redesign case study by Eliott. How a full UX overhaul reduced cognitive load by 40% and improved trial-to-paid conversion."/>
+  <meta name="author" content="Eliott"/>
+  <meta property="og:title" content="Novu — SaaS Dashboard · Case Study by Eliott"/>
+  <meta property="og:type" content="article"/>
+  <title>Casestudy - CompanyTRAK helps organizations track exposure and create safer workplaces through contact-tracing technology.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <link href="css/casestudy.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+          colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+        }
+      }
+    }
+  </script>
+
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+
+  <!-- Reading progress bar -->
+  <div class="progress-bar" :style="`width:${progress}%`" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- === NAV === -->
+  <header class="fixed top-0.5 left-0 right-0 z-50 transition-all duration-300"
+    :class="scrolled ? 'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight z-10">
+        <span class="text-zinc-900 dark:text-white text-accent">Kaliprasad</span><span class=""> Portfolio</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
+        <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
+        <li><a href="projects.html" class="nav-link text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="index.html#reviews" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="s==='reviews'?'on !text-zinc-900 dark:!text-white':''">Reviews</a></li>
+        <li><a href="blog.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button @click="dark=!dark"
+          class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          :aria-label="dark ? 'Light mode' : 'Dark mode'">
+          <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <a href="resume/Kaliprasaad-UX.pdf" class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors" target="_blank">
+          Download Resume <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
+          <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div x-show="mobileMenu" x-cloak
+      x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium" role="list">
+        <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="blog.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Blog</a></li>
+        <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══ CASE STUDY HEADER -->
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+
+        <!-- Back link -->
+        <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent transition-colors mb-8">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+          Back to Case Studies
+        </a>
+
+        <!-- Tags + date -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Figma</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Wireframe</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Design System</span>
+          <span class="text-xs text-zinc-400 ml-1">2020 - 2021 | 9 months (3 versions)</span>
+        </div>
+
+        <h1 class="reveal font-display font-bold text-4xl md:text-5xl lg:text-6xl text-zinc-900 dark:text-white leading-tight mb-6">
+          CompanyTRAK: Smarter Contact Tracing for Workplaces
+        </h1>
+
+        <!-- <p class="reveal d1 text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-4xl">
+          CompanyTRAK is an enterprise workplace safety and contact-tracing platform designed to help organizations create safer, smarter workplaces. It combines employee health screening, digital access passes, visitor management, device tracking, and real-time safety monitoring into one unified ecosystem. With intuitive web and mobile experiences, CompanyTRAK simplifies workplace operations, improves compliance, protects employee privacy, and enables data-driven decisions across multiple locations.
+        </p> -->
+
+        <!-- Meta row -->
+        <div class="reveal d2 grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Client</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">V2soft Pvt. Ltd</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Individual Contributor <br /> UI/UX Designer</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Timeline</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">May 2020 - January 2021</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Deliverables</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Business Plan, Figma, Miro, Wireframe, Stakeholder Management</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══ HERO IMAGE ═══ -->
+      <div class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="reveal photo-frame w-full h-72 md:h-[480px] rounded-3xl banner">
+          <img src="images/ct-casestudy-banner.png" class="banner" alt="Novu — SaaS Dashboard redesign hero" loading="eager"/>
+        </div>
+      </div>
+
+      <!-- ═══ RESULTS BANNER ═══ -->
+      <div class="max-w-4xl mx-auto px-6 mb-16">
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">-45%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Fewer Configuration Errors</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">50%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Faster Admin Onboarding</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">-40%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Fewer Setup Errors</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">+20%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Higher Task Success</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ARTICLE BODY ═══ -->
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>The brief</h2>
+        <p>CompanyTRAK is an enterprise workplace safety and contact-tracing platform that enables organizations to manage employee health screening, visitor access, workforce monitoring, equipment tracking, and compliance across multiple locations.</p>
+        <p>As a <strong>UI/UX Designer with end-to-end product design ownership,</strong> I drove the redesign of CompanyTRAK's web and mobile experiences over nine months. I evaluated legacy administrative workflows, identified usability gaps, and translated operational requirements into a structured UX strategy. Working with stakeholders and development teams, I focused on improving how administrators monitor workplace risks, manage employee access, and configure safety operations.</p>
+        <p>The CompanyTRAK redesign delivered <strong>Business Impact</strong> by streamlining workplace safety operations, centralizing health alerts, and simplifying employee onboarding, location setup, and device assignments. Improved role-based permissions and visitor registration workflows reduced configuration complexity, while intuitive health check-ins enhanced employee experiences. Scalable design patterns supported multi-location operations, improving administrator productivity, operational efficiency, and workplace safety management.</p>
+
+      </div>
+
+      <!-- Challenges and Solutions -->
+
+      <div class="max-w-5xl mx-auto mb-12 challanges-solutions prose-cs">
+        <div class="heading-row">
+          <div class="heading">Challenges</div>
+          <div class="heading">Solutions</div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Complex Employee Onboarding, Location Configuration and Workforce Administration
+          </div>
+          <div class="Solutions">
+            Guided Employee Onboarding with Step-by-Step Configuration, Progress Tracking and Validation
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Visibility into Contact-Tracing History, Employee Proximity and Potential Exposure Risks
+          </div>
+          <div class="Solutions">
+            Structured Exposure Monitoring with Visual Risk Indicators and Actionable Safety Alerts
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Inefficient Visitor Registration and Complex Health Screening Requirements
+          </div>
+          <div class="Solutions">
+            Configurable Visitor Registration and Screening Forms with Live Previews and Input Validation
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Difficulty Identifying Potential Exposure Risks and Responding to Workplace Safety Incidents
+          </div>
+          <div class="Solutions">
+            Intuitive Contact-Tracing Experience with Exposure History and Actionable Risk Notifications
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Complex Workforce Management Across Multiple Business Locations and Departments
+          </div>
+          <div class="Solutions">
+            Structured Location-Based Workforce Management with Simplified Employee Configuration
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Increased Administrative Effort in Managing Tracking Devices and Employee Assignments
+          </div>
+          <div class="Solutions">
+            Simplified Device Allocation and Equipment Management with Contextual Controls
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Unclear Administrative Permissions and Complex Access Configuration Across Multiple Locations
+          </div>
+          <div class="Solutions">
+            Transparent Role-Based Access Management with Grouped Permissions and Location-Specific Access Controls
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+        <!-- <blockquote>
+          <p>The legacy CompanyTRAK admin platform presented significant usability challenges, including fragmented navigation, complex administrative workflows, inconsistent interaction patterns, and limited operational visibility.</p>
+        </blockquote> -->
+
+        <h2>Discovery & research</h2>
+        <h3>User interviews</h3>
+        <p>I conducted user interviews with HR administrators, safety managers, facility teams, and employees to uncover challenges in CompanyTRAK's workplace safety workflows. The research focused on fragmented health monitoring, complex onboarding, contact-tracing visibility, visitor registration, device management, and access permissions. These insights guided my redesign strategy, prioritizing centralized monitoring, simplified workflows, faster decision-making, and scalable enterprise experiences.</p>
+        <p><b>7 Key User Research Insights</b></p>
+   
+        <ul>
+          <li>Fragmented Safety Monitoring: Administrators needed a centralized view of employee health status, exposure alerts, and workplace risks to avoid navigating multiple modules.</li>
+          <li>Complex Employee Onboarding: HR teams faced challenges managing employee profiles, assigning locations, configuring access permissions, and tracking onboarding progress.</li>
+          <li>Limited Contact-Tracing Visibility: Safety managers needed clearer exposure histories, proximity information, and actionable alerts to identify potential risks and coordinate responses.</li>
+          <li>Inefficient Visitor Management: Facility teams needed simplified visitor registration, screening questionnaires, and access verification to reduce manual coordination.</li>
+          <li>Complicated Device Management: Administrators needed better visibility into device assignments, equipment status, and location-based configurations.</li>
+          <li>Repetitive Employee Check-ins: Employees needed faster mobile health screening, PPE verification, and digital access workflows to complete routine safety requirements.</li>
+          <li>Unclear Role-Based Permissions: Enterprise administrators needed transparent access controls to manage responsibilities securely across departments and locations.</li>
+        </ul>
+
+        <h3>Heuristic audit</h3>
+        <p>
+          I conducted a heuristic audit of CompanyTRAK's existing web and mobile experiences, evaluating navigation, workflow efficiency, system visibility, error prevention, and interaction consistency. The audit identified fragmented safety monitoring, complex employee onboarding, unclear role-based permissions, and inefficient device management. These findings guided the redesign of centralized dashboards, streamlined workflows, contextual alerts, and reusable design patterns to improve usability and operational efficiency.
+        </p>
+
+      </div>
+
+      <!-- Full-width image -->
+      <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="https://images.unsplash.com/photo-1581472723648-909f4851d4ae?w=1200&q=80" alt="Existing dashboard audit — heuristic violations mapped" loading="lazy"/>
+        </div>
+        <!-- <p class="img-caption">Existing dashboard with heuristic violations annotated during the audit phase.</p> -->
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Design strategy</h2>
+        <p>My design strategy for CompanyTRAK focused on transforming fragmented workplace safety operations into a unified, scalable enterprise experience. I prioritized centralized health monitoring, actionable contact-tracing alerts, simplified employee onboarding, visitor screening, and device management. By restructuring information architecture, introducing role-based workflows, and establishing reusable design patterns, I aligned user needs with operational efficiency, faster decision-making, and long-term product scalability.</p>
+
+        <h2>Strategic Prioritization</h2>
+        <p>I would prioritize design improvements based on user impact, business value, and implementation feasibility.</p>
+        <table border="1" cellpadding="0" cellspacing="0" class="table-grid">
+          <tr>
+            <th>Priority</th>
+            <th>Design initiative</th>
+            <th>Rationale</th>
+          </tr>
+          <tr>
+            <td>P1 - Critical</td>
+            <td>  Navigation restructuring</td>
+            <td>Foundational to discovering all major modules</td>
+          </tr>
+          <tr>
+            <td>P1 - Critical</td>
+            <td>  Workflow simplification</td>
+            <td>Addresses recurring administrative complexity</td>
+          </tr>
+          <tr>
+            <td>P1 - Critical</td>
+            <td>Permission and error prevention</td>
+            <td>Reduces potential operational and access risks</td>
+          </tr>
+          <tr>
+            <td>P2 - High</td>
+            <td>Actionable dashboard</td>
+            <td>Improves visibility and task prioritization</td>
+          </tr>
+          <tr>
+            <td>P2 - High</td>
+            <td>Visitor form builder</td>
+            <td>Supports flexible visitor registration</td>
+          </tr>
+          <tr>
+            <td>P2 - High</td>
+            <td>Reusable design system</td>
+            <td>Supports consistency and future scalability</td>
+          </tr>
+        </table>
+        <p>These are suggested priorities based on the audit, rather than a documented implementation sequence.</p>
+      </div>
+
+      
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Process</h2>
+        <h3>Week 1-8 | Information architecture</h3>
+        <p>
+          I planned to restructure CompanyTRAK's information architecture by analyzing legacy navigation patterns, identifying fragmented workflows, and organizing features around user goals. The new architecture prioritized intuitive navigation, logical content grouping, and faster access to critical administrative functions. This approach aimed to reduce cognitive load, improve feature discoverability, and establish a scalable foundation for future product expansion.
+        </p>
+
+      </div>
+
+      <!-- Process steps -->
+      <div class="max-w-4xl mx-auto px-6 mb-12">
+        <div class="reveal space-y-4">
+          <!-- Step -->
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">1</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Discover &amp; Research</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">I led UX discovery by interviewing HR administrators, safety managers, and employees, mapping onboarding, contact tracing, and visitor workflows. Through heuristic audits and stakeholder discussions, I identified usability gaps and prioritized improvements to enhance safety visibility and operational efficiency.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Role-specific interview insights, existing-state workflow maps, heuristic audit findings, usability issue inventory, stakeholder requirement matrix, pain-point prioritization, and research-backed UX recommendations.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">2</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Analyze &amp; Define</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">I synthesized CompanyTRAK's research findings to identify root causes of fragmented navigation, complex onboarding, limited safety visibility, and unclear access controls. I defined role-specific user needs, prioritized critical workflows, and aligned UX requirements with workplace safety operations and business objectives.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Affinity maps, problem statements, role-based user journeys, prioritized pain-point matrix, UX requirements, and opportunity mapping.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">3</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Ideate &amp; Structure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">I led the restructuring of CompanyTRAK's information architecture, organizing Locations, Workforce, Visitors, Equipment, and Surveys & PPE into intuitive modules. I simplified employee onboarding, contact tracing, and visitor screening journeys while defining role-based navigation and actionable dashboard layouts to improve operational visibility and task efficiency.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Information architecture, revised sitemap, role-based user flows, workflow diagrams, dashboard wireframes, navigation structure, and interaction concepts.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">4</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Design &amp; Prototype</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">I led the UI/UX design of CompanyTRAK's web and mobile experiences, transforming complex safety workflows into intuitive, task-focused interfaces. I designed centralized dashboards, guided employee onboarding, contact-tracing alerts, visitor screening forms, and role-based access controls, ensuring consistency, accessibility, and enterprise scalability.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: High-fidelity UI designs, interactive prototypes, responsive layouts, reusable UI components, design system, and detailed interaction specifications.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">5</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Validate &amp; Refine</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">I evaluated CompanyTRAK's redesigned workflows through usability testing and stakeholder reviews, focusing on employee onboarding, contact tracing, visitor screening, and device assignments. I refined navigation, dashboard alerts, role-based permissions, and form interactions to improve task clarity, reduce configuration errors, and strengthen operational efficiency.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Usability test findings, stakeholder feedback, task completion analysis, prioritized usability issues, refined prototypes, and validated interaction patterns.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">6</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Handoff &amp; Measure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">I led the design handoff for CompanyTRAK, collaborating with developers and product stakeholders to ensure accurate implementation of dashboards, employee onboarding, contact tracing, and visitor workflows. I reviewed design consistency, resolved usability gaps, and defined success metrics to evaluate task efficiency, configuration accuracy, user adoption, and operational performance.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Developer-ready Figma files, design specifications, reusable components, implementation review findings, UX quality checklist, and KPI measurement framework.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second full-width image -->
+      <!-- <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="images/icx-new-screen.png" alt="High-fidelity Figma screens — new dashboard layout" loading="lazy"/>
+        </div>
+         <p class="img-caption">Final hi-fi screens showing the redesigned sidebar, dashboard home, and notification workflow builder.</p> 
+      </div> -->
+
+      <!-- Before / After split -->
+      <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="reveal grid md:grid-cols-2 gap-4 image-comparison-outer">
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://xd.adobe.com/view/9abcaced-e294-4f0d-4228-828fc190818c-ec8d/" target="_blank">
+                <img src="images/CT-Old.png" alt="CompanyTRAK: Smarter Contact Tracing for Workplaces" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption mt-2">CompanyTRAK - Pre-Redesign Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/design/5TTjRhDHQa3DpPtxJujpoj/Portfolio-Redesign-Pages?node-id=179-1840&t=BNA4nT5pmo1u7sCF-1" target="_blank">
+                <img src="images/CT-New.png" alt="CompanyTRAK: Smarter Contact Tracing for Workplaces" loading="lazy"/>
+              </a>
+              
+            </div>
+            <p class="img-caption mt-2">CompanyTRAK - Redesigned Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-16 prose-cs">
+
+        <h2>Key design decisions</h2>
+        <h3>Centralized Workplace Safety Dashboard</h3>
+        <p>
+           I redesigned the administrative dashboard to consolidate employee health status, exposure alerts, device activity, and location-level safety information. By prioritizing critical alerts and contextual actions, 
+           I enabled administrators to identify workplace risks and take appropriate action without navigating multiple modules.
+          <br />
+          <b>Expected impact:</b> Faster risk identification, reduced monitoring time, improved administrator productivity, and quicker safety-related decisions.
+        </p>
+        
+
+        <h3>Simplified Employee Onboarding & Workforce Management</h3>
+        <p>
+          I restructured employee onboarding into a guided, step-by-step workflow covering employee profiles, location assignments, device allocation, and access permissions. Clear progress indicators, validation, 
+          and contextual guidance reduced configuration complexity and made workforce administration more manageable.
+          <br />
+          <b>Expected impact:</b> Reduced onboarding time, fewer configuration errors, lower support dependency, and improved workforce management efficiency.
+        </p>
+
+        <h3>Actionable Contact-Tracing & Exposure Monitoring</h3>
+        <p>
+          I redesigned contact-tracing workflows to present exposure histories, proximity information, and potential risk indicators in a structured format. Clear visual hierarchies, status indicators, and actionable 
+          alerts helped safety managers prioritize investigations and coordinate timely workplace safety responses.
+          <br />
+          <b>Expected impact:</b> Faster exposure investigations, improved risk visibility, reduced response delays, and more efficient safety operations.
+        </p>
+
+        <h3>Streamlined Visitor Registration & Health Screening</h3>
+        <p>
+          I simplified visitor management by introducing configurable registration forms, screening questionnaires, and live previews. Consistent form patterns, validation messages, and clear visitor status indicators 
+          helped facility teams manage screening requirements and verify registration experiences before deployment.
+          <br />
+          <b>Expected impact:</b> Faster visitor processing, fewer registration errors, reduced manual coordination, and improved visitor satisfaction.
+        </p>
+
+        <h3>Transparent Role-Based Access & Permissions</h3>
+        <p>
+          I redesigned access management to clearly distinguish administrator roles, permission levels, and location-specific responsibilities. Grouped permissions, descriptive labels, and visible access states helped 
+          organizations configure user privileges more confidently while reducing the risk of incorrect access assignments.
+          <br />
+          <b>Expected impact:</b> Fewer permission errors, faster access configuration, stronger operational control, and reduced administrative overhead.
+        </p>
+
+        <h3>Improved Equipment & Device Management</h3>
+        <p>
+          I reorganized equipment management around device status, employee assignments, and location-based tracking. Searchable records, clear status indicators, and simplified assignment workflows helped administrators monitor devices, 
+          identify configuration issues, and manage equipment across multiple workplace locations.
+          <br />
+          <b>Expected impact:</b> Faster device assignments, improved equipment visibility, fewer tracking errors, and reduced operational delays.
+        </p>
+
+        <h3>Scalable Design System & Cross-Platform Consistency</h3>
+        <p>
+          I established reusable components, standardized interaction patterns, and consistent visual hierarchies across CompanyTRAK's web and mobile interfaces. This improved design consistency, simplified developer handoff, and created a 
+          scalable foundation for expanding enterprise capabilities while reducing future design and maintenance effort.
+          <br />
+          <b>Expected impact:</b> Faster feature development, reduced design inconsistencies, lower maintenance effort, and improved product scalability.
+        </p>
+
+        <h2>Results</h2>
+        <p>
+          The CompanyTRAK redesign transformed complex administrative workflows into a more intuitive, scalable, and action-oriented experience. Improved navigation, guided processes, real-time safety monitoring, and simplified employee check-ins were designed to enhance usability, operational efficiency, and workplace safety.
+        </p>
+        
+        <ul>
+          <li><strong>Improved User Experience:</strong> Simplified navigation, clearer visual hierarchy, and consistent interaction patterns to reduce cognitive load.</li>
+          <li><strong>Enhanced Operational Efficiency:</strong> Introduced centralized dashboards and guided workflows to help administrators complete tasks faster.</li>
+          <li><strong>Strengthened Safety Monitoring:</strong> Designed actionable alerts, prioritized review queues, and workforce health summaries for faster risk identification</li>
+          <li><strong>Reduced Configuration Complexity:</strong> Introduced structured permissions, guided forms, and live previews to minimize administrative errors.</li>
+          <li><strong>Simplified Employee Experience:</strong> Streamlined daily health check-ins, PPE verification, and digital access passes across mobile interfaces.</li>
+          <li><strong>Improved Product Scalability:</strong> Established reusable design patterns and consistent workflows to support future features and organizational growth.</li>
+          
+        </ul>
+
+        <blockquote>
+          <p>"The redesign shifted CompanyTRAK from a complex administrative platform toward a user-centered workplace safety solution, creating opportunities for greater efficiency, improved adoption, and proactive risk management."</p>
+        </blockquote>
+
+        <h2>Reflections</h2>
+        <p>Redesigning CompanyTRAK reinforced my belief that effective product design goes beyond visual improvements. The biggest challenge was simplifying complex administrative workflows while maintaining the functionality required for workplace safety management. By focusing on information architecture, guided interactions, and actionable dashboards, I learned how thoughtful UX decisions can balance user needs with business objectives.</p>
+        <p>This project strengthened my approach to designing scalable enterprise products. It highlighted the importance of reducing cognitive load, anticipating user errors, and creating consistent experiences across web and mobile platforms. Moving forward, I would prioritize usability validation and performance measurement to continuously refine the experience and demonstrate measurable business impact.</p>
+
+        <hr/>
+        <p><em>Interested in a similar engagement? <a href="index.html#contact">Get in touch</a> — I'm available for new projects.</em></p>
+
+      </div>
+    </article>
+
+    <!-- ═══ MORE PROJECTS ═══ -->
+    <section class="bg-zinc-50 dark:bg-zinc-900/50 py-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white">More projects</h2>
+          <a href="projects.html" class="text-sm font-medium text-accent nav-link hidden md:block">View all →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/Stratasys-Overview.png" alt="Stratasys - Transforming Technical Resource Discovery Through UX" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="syss-resources.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Stratasys - Transforming Technical Resource Discovery Through UX</h3>
+              </a>
+              <a href="syss-resources.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/icx-thumbnail.png" alt="Bloom — E-commerce" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+              </div>
+              <a href="icx-case-study.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">iConnectX - Designing Connected Experiences For Nonprofits</h3>
+              </a>
+              <a href="icx-case-study.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/MIB.png" alt="Crafting a Premium Digital Experience for Shankar Distillers" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="varchas.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Varchas - Elevating the Premium Whisky Digital Experience</h3>
+              </a>
+              <a href="varchas.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          
+
+        </div>
+        <div class="text-center mt-8 md:hidden">
+          <a href="projects.html" class="text-sm font-medium text-accent">View all projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <p class="text-xs font-medium text-accent tracking-widest uppercase mb-4">Ready to start?</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-4">Got a similar project?</h2>
+            <p class="text-zinc-400 max-w-md mx-auto mb-8">I'm available for new projects. Tell me about what you're building and let's see if we're a good fit.</p>
+            <a href="index.html#contact" class="inline-flex items-center gap-2 btn-primary bg-accent text-white font-medium px-8 py-3.5 rounded-full hover:bg-accent-light transition-colors">
+              Start a project →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="border-t border-zinc-100 dark:border-zinc-900">
+<div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <p class="text-sm text-zinc-400">&copy; <span id="yr"></span> Kaliprasaad Portfolio. All rights reserved. </p>
+    <!--Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" class="font-bold">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" class="font-bold">ThemeWagon</a></p> -->
+  <p class="text-xs text-zinc-500">Built with
+    <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Tailwind CSS</a>
+    &amp;
+    <a href="https://alpinejs.dev" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Alpine.js</a>
+  </p>
+</div>
+</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

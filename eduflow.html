@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{
+  dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),
+  scrolled: false,
+  mobileMenu: false,
+  progress: 0
+}" :class="{'dark':dark}" x-init="
+  $watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+  window.addEventListener('scroll', () => {
+    scrolled = window.scrollY > 20;
+    progress = Math.min(100, Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100));
+  }, { passive: true });
+" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Novu — SaaS Dashboard redesign case study by Eliott. How a full UX overhaul reduced cognitive load by 40% and improved trial-to-paid conversion."/>
+  <meta name="author" content="Eliott"/>
+  <meta property="og:title" content="Novu — SaaS Dashboard · Case Study by Eliott"/>
+  <meta property="og:type" content="article"/>
+  <title>Casestudy - EduFlow - Transforming Education Management Through Digital Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <link href="css/casestudy.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+          colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+        }
+      }
+    }
+  </script>
+  <style>
+   
+  </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+
+  <!-- Reading progress bar -->
+  <div class="progress-bar" :style="`width:${progress}%`" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- === NAV === -->
+  <header class="fixed top-0.5 left-0 right-0 z-50 transition-all duration-300"
+    :class="scrolled ? 'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight z-10">
+        <span class="text-zinc-900 dark:text-white text-accent">Kaliprasad</span><span class=""> Portfolio</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
+        <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
+        <li><a href="projects.html" class="nav-link text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="index.html#reviews" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="s==='reviews'?'on !text-zinc-900 dark:!text-white':''">Reviews</a></li>
+        <li><a href="blog.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button @click="dark=!dark"
+          class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          :aria-label="dark ? 'Light mode' : 'Dark mode'">
+          <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <a href="resume/Kaliprasaad-UX.pdf" class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors" target="_blank">
+          Download Resume <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
+          <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div x-show="mobileMenu" x-cloak
+      x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium" role="list">
+        <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="blog.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Blog</a></li>
+        <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!--  CASE STUDY HEADER -->
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+
+        <!-- Back link -->
+        <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent transition-colors mb-8">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+          Back to projects
+        </a>
+
+        <!-- Tags + date -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Figma</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Wireframe</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Design System</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Co-Founder</span>
+          <span class="text-xs text-zinc-400 ml-1">2025 - 2026 | 5 months</span>
+        </div>
+
+        <h1 class="reveal font-display font-bold text-4xl md:text-5xl lg:text-6xl text-zinc-900 dark:text-white leading-tight mb-6">
+          EduFlow - Transforming Education Management Through Digital Experience
+        </h1>
+
+        <!-- <p class="reveal d1 text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-4xl">
+          EduFlow is an all-in-one ERP system that has been created to ease out educational processes and provide a seamless digital environment for administration, teachers, students, and parents alike. EduFlow aims to revolutionize cumbersome institutional processes and streamline them with web and mobile-based applications according to their nature. Whether it is handling faculty and students, keeping track of academic schedules and performance, or communicating, everything becomes one part of the same system.
+        </p> -->
+      
+        <!-- Meta row -->
+        <div class="reveal d2 grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Client</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Techreck</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Co-Founder | UX Designer <br /> Marketing Executive</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Timeline</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Sept 2025 - Jan 2026</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Deliverables</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">UX Audit, Content Strategy, Search & Filter UX, IA, Search & Filter UX, Analyze Sales</p>
+          </div>
+        </div>
+      </header>
+
+      <!--  HERO IMAGE  -->
+      <div class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="reveal photo-frame w-full h-72 md:h-[480px] rounded-3xl banner">
+          <img src="images/EduFlow-Casestudy.png" class="banner" alt="EduFlow - Transforming Education Management Through Digital Experience" loading="eager"/>
+        </div>
+      </div>
+
+      <!-- RESULTS BANNER -->
+      <div class="max-w-4xl mx-auto px-6 mb-16">
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">70%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Monthly Active User Adoption</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">85%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">User Satisfaction Target</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">35%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Faster Academic Workflows</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">25%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Increase in Parent Engagement</p>
+          </div>
+        </div>
+      </div>
+
+      <!--  ARTICLE BODY  -->
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>The brief</h2>
+        <p>EduFlow is an Education ERP SaaS platform that streamlines academic operations for administrators, teachers, students, and parents. It unifies attendance, grading, scheduling, communication, and analytics into a scalable digital experience, improving efficiency and usability.</p>
+        <p>As Co-Founder and UX Designer of EduFlow, I helped translate the vision of a unified education ERP platform into a scalable, user-centered product experience. I aligned business objectives with the needs of administrators, teachers, students, and parents, shaping the product strategy, information architecture, and end-to-end UX.</p>
+      </div>
+      
+      <!-- 3-column principles -->
+
+      <!-- <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="reveal grid md:grid-cols-3 gap-5">
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Product Vision & MVP Strategy</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Defined core user journeys and prioritized essential ERP capabilities to establish a focused MVP while balancing user needs, business goals, and development feasibility.</p>
+          </div>
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Feature Prioritization & Trade-offs</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Evaluated features based on user value, operational impact, and implementation complexity to prioritize high-impact workflows and reduce unnecessary product complexity.</p>
+          </div>
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Multi-Role Experience Design</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Designed role-specific experiences for administrators, teachers, students, and parents, simplifying navigation and creating consistent interactions across the platform.</p>
+          </div>
+
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Stakeholder Alignment & UX Leadership</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Collaborated with stakeholders and development teams to translate business requirements into actionable design decisions, balancing usability, scalability, and delivery priorities.</p>
+          </div>
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Scalable Product Foundation</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Established reusable design patterns and consistent UX principles to support future modules, product expansion, and long-term maintainability.</p>
+          </div>
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Data-Driven UX & Continuous Improvement</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Integrated user feedback, usability insights, and workflow analysis into design decisions to identify friction points, refine critical journeys, and support continuous product improvement.</p>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Challenges and Solutions -->
+
+      <div class="max-w-5xl mx-auto mb-12 challanges-solutions prose-cs">
+        <div class="heading-row">
+          <div class="heading">Challenges</div>
+          <div class="heading">Solutions</div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Fragmented Management of Admissions, Attendance, Fees and Academic Records
+          </div>
+          <div class="Solutions">
+            Centralized Education ERP with Structured Modules for Efficient Institutional Operations
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Repetitive Attendance Marking, Grade Entry and Assignment Management Increasing Teacher's Workload
+          </div>
+          <div class="Solutions">
+            Streamlined Academic Task Flows with Contextual Quick Actions and Simplified Data Entry
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Complex Navigation and Diverse User Requirements Across Administrators, Teachers, Students and Parents
+          </div>
+          <div class="Solutions">
+            Personalized Dashboards with Role-Based Access, Relevant Information and Task-Specific Navigation
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Student Visibility into Assignments, Timetables, Grades and Academic Progress
+          </div>
+          <div class="Solutions">
+            Intuitive Student Dashboard for Independent Academic Tracking and Task Management
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Communication Gaps Between Institutions and Parents Regarding Attendance, Fees and Student Performance
+          </div>
+          <div class="Solutions">
+            Centralized Communication Experience with Academic Notifications, Fee Reminders, Feedback and Query Status Tracking
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Difficulty Analyzing Attendance Trends, Faculty Engagement and Institutional Performance
+          </div>
+          <div class="Solutions">
+            Visual Analytics Dashboards with Performance Indicators, Summary Cards and Actionable Academic Insights
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Challenges in Mobile Accessibility, Multi-Institution Scalability and Maintaining Design Consistency
+          </div>
+          <div class="Solutions">
+            Responsive Mobile-First Interfaces and Modular Design System Supporting Future ERP Modules and User Roles
+          </div>
+        </div>
+        
+      </div>
+
+      
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+        
+        <h3>Business Impact & Value</h3>
+        <p>EduFlow's design strategy focused on reducing administrative complexity, improving access to academic information, and supporting efficient communication between schools and families. The resulting UX foundation was designed to enable faster task completion, easier adoption, and scalable product growth.</p>
+
+        <!-- <blockquote>
+          <p>Not only did we create a learning management system but we conceptualized an interconnected ecosystem that would facilitate collaboration among administrators, teachers, students, and parents.</p>
+        </blockquote> -->
+
+        <h2>Discovery & research</h2>
+        <h3>User interviews</h3>
+        <p>
+          To understand challenges across the EduFlow ecosystem, I explored the needs of school administrators, teachers, students, and parents. The research focused on academic workflows, attendance tracking, performance monitoring, communication gaps, and usability challenges. These insights helped shape role-based experiences, simplify operations, and identify opportunities to improve engagement and institutional efficiency.
+        </p>
+        <p><b>7 Key User Research Insights</b></p>
+   
+        <ul>
+          <li>Fragmented Academic Operations: Administrators need centralized access to admissions, attendance, fees, and academic reports to reduce manual work and improve operational efficiency.</li>
+          <li>Time-Consuming Teacher Workflows: Teachers need faster attendance marking, grading, and assignment management to minimize repetitive tasks and focus more on teaching.</li>
+          <li>Limited Student Visibility: Students need intuitive dashboards to track assignments, schedules, grades, and academic progress independently.</li>
+          <li>Communication Gaps with Parents: Parents need timely updates on attendance, academic performance, fees, and school announcements to stay actively involved.</li>
+          <li>Role-Specific User Expectations: Different user groups require personalized navigation, relevant information, and permission-based dashboards to complete tasks efficiently.</li>
+          <li>Need for Mobile Accessibility: Teachers, students, and parents need responsive, mobile-friendly experiences to access essential academic information anytime</li>
+          <li>Lack of Actionable Academic Insights: Administrators and teachers need clear performance analytics and visual reports to identify learning gaps and make informed decisions.</li>
+        </ul>
+
+        <h3>Heuristic audit</h3>
+        <p>
+          Conducted a heuristic audit of EduFlow to identify usability gaps in navigation, academic workflows, and accessibility. Prioritized improvements to reduce operational costs, accelerate task completion, minimize user errors, and drive platform adoption, customer satisfaction, and business growth.
+        </p>
+
+      </div>
+
+      <!-- Full-width image -->
+      <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="https://images.unsplash.com/photo-1581472723648-909f4851d4ae?w=1200&q=80" alt="Existing dashboard audit - heuristic violations mapped" loading="lazy"/>
+        </div>
+        <p class="img-caption">Existing dashboard with heuristic violations annotated during the audit phase.</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Design strategy</h2>
+        <p>
+          Defined EduFlow's UX strategy through stakeholder interviews, persona mapping, journey analysis, heuristic audits, and competitor benchmarking. Prioritized role-based dashboards and simplified attendance, grading, fees, and communication workflows.
+        </p>
+        <p>
+          Applied task analysis, information architecture, Figma prototyping, usability testing, and design systems to reduce administrative effort, improve adoption, accelerate onboarding, and support scalable SaaS growth.
+        </p>
+
+        <h2>Strategic Prioritization</h2>
+        <p>
+          Prioritized EduFlow's UX initiatives using MoSCoW analysis, user journey mapping, and business impact assessment. Focused on simplifying high-frequency academic tasks, improving role-based experiences, and reducing operational complexity. Aligned design priorities with measurable goals for task efficiency, user adoption, institutional onboarding, and scalable SaaS growth.
+        </p>
+        <p>Key Strategic Priorities</p>
+        <ul>
+          <li>Role-Based Dashboard Personalization - Design tailored dashboards for administrators, teachers, students, and parents, prioritizing relevant academic information and frequently used actions.</li>
+          <li>Academic Workflow Automation - Simplify attendance marking, grade entry, assignment tracking, and timetable management through optimized workflows and reduced repetitive interactions.</li>
+          <li>Centralized Parent-School Communication - Consolidate academic announcements, attendance alerts, fee reminders, and performance updates into a unified communication experience.</li>
+          <li>Actionable Academic Analytics - Introduce visual performance reports, attendance trends, and academic progress indicators to support faster, data-informed decisions.</li>
+          <li>Mobile-First Accessibility - Optimize critical workflows for responsive web and mobile experiences, ensuring users can access essential academic information across devices.</li>
+          <li>Simplified Institutional Onboarding - Streamline school setup, user-role configuration, academic data entry, and initial platform navigation to reduce adoption barriers.</li>
+          <li>Scalable Design System - Establish reusable components, consistent interaction patterns, and standardized UI guidelines to support additional ERP modules.</li>
+        </ul>      
+        <p>These are suggested priorities based on the audit, rather than a documented implementation sequence.</p>
+      </div>
+
+      
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Process</h2>
+        <h3>Week 1-8 | Information architecture</h3>
+        <p>
+          Structured EduFlow's information architecture around four user roles: administrators, teachers, students, and parents. Applied card sorting, sitemap development, task analysis, and user flow mapping to organize attendance, grading, fees, timetables, and communication modules. Prioritized intuitive navigation, role-based access, and scalable workflows to reduce task completion time, accelerate onboarding, improve platform adoption, and support long-term SaaS growth.
+        </p>
+
+      </div>
+
+      <!-- Process steps -->
+      <div class="max-w-4xl mx-auto px-6 mb-12">
+        <div class="reveal space-y-4">
+          <!-- Step -->
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">1</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Discover &amp; Research</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Explored EduFlow's academic workflows through stakeholder interviews, user research, competitor analysis, and heuristic audits. Identified challenges in attendance, grading, fee management, and communication to uncover opportunities for improving efficiency, adoption, and business growth.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Stakeholder interview findings, user personas for administrators, teachers, students and parents, competitor analysis, heuristic audit report, user journey maps, pain-point analysis, and prioritized UX opportunities aligned with business objectives.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">2</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Analyze &amp; Define</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Analyzed EduFlow's research insights to identify workflow gaps across attendance, grading, fees, and communication. Defined role-based user needs, prioritized UX challenges, and aligned design opportunities with operational efficiency, user adoption, and SaaS growth.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: User personas, affinity maps, problem statements, journey maps, task analysis, prioritized feature requirements, role-based workflows, UX success metrics, and design opportunity mapping aligned with EduFlow's business goals.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">3</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Ideate &amp; Structure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Translated EduFlow's research insights into intuitive role-based dashboards and streamlined academic workflows. Structured attendance, grading, fee management, and communication modules to simplify navigation, reduce administrative effort, and improve platform adoption.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Information architecture, role-based sitemaps, user flows, task flows, low-fidelity wireframes, dashboard concepts, feature prioritization matrix, navigation structure, and interaction patterns supporting scalable ERP workflows.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">4</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Design &amp; Prototype</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Designed high-fidelity EduFlow interfaces and interactive Figma prototypes for role-based dashboards, attendance, grading, fees, and communication. Applied reusable components, responsive layouts, and intuitive interactions to improve task efficiency, user engagement, and SaaS scalability.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: High-fidelity UI designs, interactive Figma prototypes, role-based dashboards, responsive layouts, reusable design components, UI design system, interaction specifications, and accessibility guidelines for streamlined academic workflows.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">5</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Validate &amp; Refine</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Verify role-based workflows through usability tests, feedback from stakeholders, and accessibility evaluations. Improve navigation and user interaction in order to increase efficiency and effectiveness.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Usability testing reports, stakeholder reviews, accessibility assessment, problem prioritization, improved UI screens, and prototype verification.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">6</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Handoff &amp; Measure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Provided ready-to-develop design solutions in sync with engineers and developed UX metrics for usability, adoption, task efficiency, and impact on the business side of things.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Figma handoff, design specs, component library, developer docs, quality assurance checklist, KPI dashboard, and analytics tracking plan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second full-width image -->
+      <!-- <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="images/icx-new-screen.png" alt="High-fidelity Figma screens — new dashboard layout" loading="lazy"/>
+        </div>
+         <p class="img-caption">Final hi-fi screens showing the redesigned sidebar, dashboard home, and notification workflow builder.</p> 
+      </div> -->
+
+      <!-- Before / After split -->
+      <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="reveal grid md:grid-cols-2 gap-4 image-comparison-outer">
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/make/RCMSNlNvt96P24eoarwmGZ/App-Builder--Copy-?t=CebUTpI02ksrI2HW-20&fullscreen=1" target="_blank">
+                <img src="images/edu-admin.png" alt="EduFlow - Smarter School Administration" loading="lazy"/>
+              </a>
+              
+            </div>
+            <p class="img-caption mt-2">EduFlow - School Administration Redesigned Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/design/dH3uJj6HNRVDOWTl5GXa1F/Education---ERP?node-id=0-1&t=X07aqJ457Icl41aQ-1" target="_blank">
+                <img src="images/teacher-thumb.png" alt="EduFlow - Empowering Teachers Through Smarter Workflows" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption mt-2">EduFlow - Teachers Redesigned Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/design/dH3uJj6HNRVDOWTl5GXa1F/Education---ERP?node-id=0-1&t=X07aqJ457Icl41aQ-1" target="_blank">
+                <img src="images/parent-thumb.png" alt="EduFlow - Empowering Parents Through Academic Transparency" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption mt-2">EduFlow - Parents Redesigned Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/design/dH3uJj6HNRVDOWTl5GXa1F/Education---ERP?node-id=0-1&t=X07aqJ457Icl41aQ-1" target="_blank">
+                <img src="images/student-thumb.png" alt="EduFlow - Empowering Students Through Smarter Learning" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption mt-2">EduFlow - Students Redesigned Experience</p>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-16 prose-cs">
+
+        <h2>Key design decisions</h2>
+        <h3>Simplified Multi-Role Learning Through Personalized Dashboards</h3>
+        <p>
+          Developed individual dashboards for the administrator, teachers, and students with emphasis on relevant information, quick action, and role-specific navigation. This helps to eliminate any complexity, improves information search, and facilitates role-specific experience.
+          <br />
+          <b>Expected impact:</b> Onboarding process is quick, lower cognitive load, better task effectiveness and increased user adoption.
+        </p>
+        
+
+        <h3>Efficient Academic Tasks via Contextual Actions</h3>
+        <p>
+          Emphasis on common tasks such as attendance, grades, scheduling, and students' management. Added contextual quick actions, form-based work, and streamlined navigation to minimize unnecessary actions, increase clarity of workflow, and facilitate the quick completion of academic tasks.
+          <br />
+          <b>Expected impact:</b> Saving labor time, accomplishing tasks faster, avoiding errors, and increased efficiency.
+        </p>
+
+        <h3>Analytical Approach for Facilitating Institutionally Based Decisions</h3>
+        <p>
+          Developed structured dashboards on attendance, academic performance, faculty engagement, and institutional indicators. Applied principles of visual hierarchy, summary cards, graphs, and organized data sets to help simplify the understanding of complex academic data.
+          <br />
+          <b>Expected impact:</b> Better visibility of data, quicker decision making, and academic interventions.
+        </p>
+
+        <h3>Communications System for Improved Organizational Transparency</h3>
+        <p>
+          Announced and managed notifications and feedback in an orderly manner. Put priority on having an effective and efficient message hierarchy, visibility of queries’ statuses, and communication flow in order to aid institutions in coordinating activities and addressing issues.
+          <br />
+          <b>Expected impact:</b> More efficient problem-solving, better communication, increased engagement and trust.
+        </p>
+
+        <h3>Academic Tasks Friendly to Mobile Users</h3>
+        <p>
+          Developed mobile user interfaces for students and teachers that revolve around the core tasks that they perform, such as scheduling, attendance, grades, and task management. Placed an emphasis on legible typography, intuitive control, consistent navigation, and effective interaction design.
+          <br />
+          <b>Expected impact:</b> Improved mobile usability, enhanced daily interactions, and lower learning curves.
+        </p>
+
+        <h3>System of Modular Design to Facilitate Scaling Institutional Development</h3>
+        <p>
+          Created a modular UI design utilizing reusable components, standard navigation, standardized form fields, and flexible layout. This design pattern allows for future academic modules, new user roles, and multi-institution support while retaining consistent visual identity and simplified design process.
+          <br />
+          <b>Expected impact:</b> Rapid development, reduced maintenance cost, same user experience, and scalable product growth.
+        </p>
+
+
+        <h2>Results</h2>
+        <p>
+          The user experience design by EduFlow laid down a scalable and user-oriented framework for the handling of academic activities by all concerned, including the administrators, teachers, and students. Role-specific dashboards, efficient workflows, centralized communications, and meaningful analytics are some of the elements of the product that can help ease the process and make it user-friendly.
+        </p>
+        
+        <ul>
+          <li><strong>Simplified Academic Operations:</strong> Created efficient processes for attendance, grading, scheduling, and management of students, aimed at minimizing repetitive tasks and work.</li>
+          <li><strong>Improved Role-Based Usability:</strong> Custom-made dashboards were designed for administrators, teachers, and students to have faster access to pertinent data and common tasks.</li>
+          <li><strong>Enhanced Decision-Making:</strong> Designed analytics dashboards that consolidate academic performance, attendance trends, and institutional metrics to support informed decisions.</li>
+          <li><strong>Stronger Communication & Engagement:</strong> Centralized announcements, notifications, feedback, and support queries to improve transparency and facilitate faster issue resolution.</li>
+          <li><strong>Consistent & Scalable Product Experience:</strong> Established reusable UI components, standardized interaction patterns, and responsive layouts to support efficient development and future institutional expansion.</li>
+          <li><strong>Business Growth & Product Adoption:</strong> Created a UX foundation intended to improve onboarding, encourage regular platform usage, reduce operational complexity, and strengthen long-term customer retention.</li>
+        </ul>
+
+        <blockquote>
+          <p>"EduFlow Co-Founder and UX Designer, I turned business concepts into a user-oriented product strategy. Through role-based dashboards, efficient academic workflows, insights through analytics, and consistency in design, I played an instrumental part in laying the groundwork for rapid product adoption, lower operational costs, and higher customer retention. My choices in designing were in line with the requirements of users and the goals of the business, opening doors for growth."</p>
+        </blockquote>
+
+        <h2>Reflections</h2>
+        <p>Working on EduFlow has further confirmed to me the importance of achieving a good balance between the needs of the users, efficiency, and business goals. As a Co-Founder and UX Designer, I was responsible for making the complex process of academic life easy and designing the role-specific user experience.</p>
+        <p>The main take-away lesson learned from this was that strategic UX choices do not just impact usability but also have an effect on differentiating the product, efficiency in development, adoption by customers, and business potential. Through this experience, I improved my way of linking design thinking and entrepreneurship decisions.</p>
+
+        <h2>Key Learnings</h2>
+        <ul>
+          <li>Business Ownership Designing: Analyze each user experience design by considering its value for the user, development possibilities, and business growth.</li>
+          <li>Core User Needs First: Address frequent academic workflows before implementing advanced functionality.</li>
+          <li>Build for Scalability: Create scalable design by developing reusable components and flexible architecture for future expansion.</li>
+          <li>Early Validation of Assumptions: Instead of simply making assumptions about design, validate the changes through usability testing and product analytics.</li>
+          <li>Evaluate the Impact on the Business: Link UX performance to adoption, efficiency, satisfaction, and retention.</li>
+        </ul>
+
+        <hr/>
+        <p><em>Interested in a similar engagement? <a href="index.html#contact">Get in touch</a> — I'm available for new projects.</em></p>
+
+      </div>
+    </article>
+
+    <!-- ═══ MORE PROJECTS ═══ -->
+    <section class="bg-zinc-50 dark:bg-zinc-900/50 py-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white">More projects</h2>
+          <a href="projects.html" class="text-sm font-medium text-accent nav-link hidden md:block">View all →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/CompanyTrak-Thumbnail.png" alt="Stratasys Event - Redesigning the Digital Event Experience" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+              </div>
+              <a href="companytrak.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">CompanyTRAK helps organizations track exposure and create safer workplaces through contact-tracing technology.</h3>
+              </a>
+              <a href="companytrak.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/MRM-Thumb.png" alt="Crafting a Premium Digital Experience for Shankar Distillers" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="mrm.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">MRM - Redefining the Carbon Circular Economy Experience</h3>
+              </a>
+              <a href="mrm.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/Stratasys-Overview.png" alt="Stratasys - Transforming Technical Resource Discovery Through UX" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="syss-resources.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Stratasys - Transforming Technical Resource Discovery Through UX</h3>
+              </a>
+              <a href="syss-resources.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="text-center mt-8 md:hidden">
+          <a href="projects.html" class="text-sm font-medium text-accent">View all projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <p class="text-xs font-medium text-accent tracking-widest uppercase mb-4">Ready to start?</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-4">Got a similar project?</h2>
+            <p class="text-zinc-400 max-w-md mx-auto mb-8">I'm available for new projects. Tell me about what you're building and let's see if we're a good fit.</p>
+            <a href="index.html#contact" class="inline-flex items-center gap-2 btn-primary bg-accent text-white font-medium px-8 py-3.5 rounded-full hover:bg-accent-light transition-colors">
+              Start a project →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="border-t border-zinc-100 dark:border-zinc-900">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-zinc-400">&copy; <span id="yr"></span> Kaliprasaad Portfolio. All rights reserved. </p>
+      <!--Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" class="font-bold">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" class="font-bold">ThemeWagon</a></p> -->
+    <p class="text-xs text-zinc-500">Built with
+      <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Tailwind CSS</a>
+      &amp;
+      <a href="https://alpinejs.dev" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Alpine.js</a>
+    </p>
+  </div>
+</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

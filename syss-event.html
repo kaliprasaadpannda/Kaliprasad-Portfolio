@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{
+  dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),
+  scrolled: false,
+  mobileMenu: false,
+  progress: 0
+}" :class="{'dark':dark}" x-init="
+  $watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+  window.addEventListener('scroll', () => {
+    scrolled = window.scrollY > 20;
+    progress = Math.min(100, Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100));
+  }, { passive: true });
+" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Novu — SaaS Dashboard redesign case study by Eliott. How a full UX overhaul reduced cognitive load by 40% and improved trial-to-paid conversion."/>
+  <meta name="author" content="Eliott"/>
+  <meta property="og:title" content="Novu — SaaS Dashboard · Case Study by Eliott"/>
+  <meta property="og:type" content="article"/>
+  <title>Casestudy - Stratasys Event - Redesigning the Digital Event Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <link href="css/casestudy.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+          colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+        }
+      }
+    }
+  </script>
+
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+
+  <!-- Reading progress bar -->
+  <div class="progress-bar" :style="`width:${progress}%`" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- === NAV === -->
+  <header class="fixed top-0.5 left-0 right-0 z-50 transition-all duration-300"
+    :class="scrolled ? 'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight z-10">
+        <span class="text-zinc-900 dark:text-white text-accent">Kaliprasad</span><span> Portfolio</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
+        <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
+        <li><a href="projects.html" class="nav-link text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="index.html#reviews" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="s==='reviews'?'on !text-zinc-900 dark:!text-white':''">Reviews</a></li>
+        <li><a href="blog.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button @click="dark=!dark"
+          class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          :aria-label="dark ? 'Light mode' : 'Dark mode'">
+          <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <a href="resume/Kaliprasaad-UX.pdf" class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors" target="_blank">
+          Download Resume <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
+          <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div x-show="mobileMenu" x-cloak
+      x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium" role="list">
+        <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="blog.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Blog</a></li>
+        <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!--  CASE STUDY HEADER -->
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+
+        <!-- Back link -->
+        <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent transition-colors mb-8">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+          Back to projects
+        </a>
+
+        <!-- Tags + date -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Figma</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Wireframe</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Design System</span>
+          <span class="text-xs text-zinc-400 ml-1">2024 | 6 weeks</span>
+        </div>
+
+        <h1 class="reveal font-display font-bold text-4xl md:text-5xl lg:text-6xl text-zinc-900 dark:text-white leading-tight mb-6">
+          Stratasys Event - Redesigning the Digital Event Experience
+        </h1>
+
+        <!-- <p class="reveal d1 text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-4xl">
+          The Stratasys Formnext Event Website is a digital experience designed to connect manufacturing professionals, industry experts, and potential customers with the latest innovations in additive manufacturing.
+          <br />The redesign transforms a traditional event landing page into an engaging, conversion-focused digital platform that simplifies event discovery, highlights emerging technologies, and encourages meaningful business interactions.
+        </p> -->
+        
+        <!-- Meta row -->
+        <div class="reveal d2 grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Client</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Stratasys Ltd</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Individual Contributor <br /> Global UX Designer</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Timeline</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Mar 2024 - May 2024</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Deliverables</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">UX Audit, Content Strategy, Search & Filter UX, IA, Search & Filter UX</p>
+          </div>
+        </div>
+      </header>
+
+      <!--  HERO IMAGE  -->
+      <div class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="reveal photo-frame w-full h-72 md:h-[480px] rounded-3xl banner">
+          <img src="images/syss-event-banner.png" class="banner" alt="Stratasys Event - Redesigning the Digital Event Experience" loading="eager"/>
+        </div>
+      </div>
+
+      <!-- ═══ RESULTS BANNER ═══ -->
+      <div class="max-w-4xl mx-auto px-6 mb-16">
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">-25%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Bounce Rate</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">35%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Event Engagement</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">+40%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Content Discovery</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">+20%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Conversion Rate</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ARTICLE BODY ═══ -->
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>The brief</h2>
+        <p>Redesigned the Stratasys global event experience to improve event discovery, user engagement, and lead generation. The project focused on simplifying navigation, improving event information accessibility, and creating intuitive registration and expert consultation journeys across desktop and mobile platforms.</p>
+        <p>As a UX Designer and individual contributor, I led end-to-end UX activities, including stakeholder collaboration, UX audits, user research, information architecture, wireframing, prototyping, and usability testing. I translated business objectives and user insights into scalable, responsive design solutions aligned with global brand standards.</p>
+        <p>The redesign contributed to a 25% reduction in bounce rate, 35% improvement in event engagement, 40% increase in content discovery, and 20% growth in conversions, as reported in the case study. By simplifying event exploration and strengthening calls to action, the experience supported improved lead-generation opportunities and greater customer engagement.</p>
+
+      </div>
+
+      <!-- Challenges and Solutions -->
+
+      <div class="max-w-5xl mx-auto mb-12 challanges-solutions prose-cs">
+        <div class="heading-row">
+          <div class="heading">Challenges</div>
+          <div class="heading">Solutions</div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Complex Ticket Booking Journeys Increasing Abandonment and Reducing Event Attendance
+          </div>
+          <div class="Solutions">
+            Streamlined Ticket Booking Experience with Simplified Registration and Minimal Interaction Steps
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Insufficient Event Venue and Location Information Affecting International Attendee Participation
+          </div>
+          <div class="Solutions">
+            Comprehensive Venue Information with Interactive Maps, Directions and Accessibility Details
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Simplified Expert Consultation and Meeting Booking Journeys Aligned with Customer Requirements
+          </div>
+          <div class="Solutions">
+            Benefit-Driven Content Strategy Highlighting Learning Opportunities, Expert Interactions and Manufacturing Solutions
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Awareness of Event Benefits Affecting Ticket Booking Decisions and Attendance
+          </div>
+          <div class="Solutions">
+            Value-Driven Event Content Highlighting Technology Showcases, Live Demonstrations and Networking Opportunities
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Differentiation Between Meeting Bookings, Expert Sessions and Technology Experiences Affecting Conversion Intent
+          </div>
+          <div class="Solutions">
+            Clearly Defined Conversion Pathways for Book a Meeting, Expert Session and Explore the Experience
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Insufficient Lead Qualification During Event Bookings Affecting Sales Follow-Up Effectiveness
+          </div>
+          <div class="Solutions">
+            Optimized Booking Forms Capturing Relevant Business Requirements, Technology Interests and Consultation Objectives
+          </div>
+        </div>
+        
+        
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <!-- <blockquote>
+          <p>The old event website lacked clear pathways to explore live demos, event agendas, and expert consultations. Dense content, weak visual hierarchy, and less prominent CTAs made event planning difficult. The challenge was to simplify discovery, improve meeting bookings, and convert visitors into qualified leads.</p>
+        </blockquote> -->
+
+        <h2>Discovery & research</h2>
+        <h3>User interviews</h3>
+        <p>
+          Conducted user interviews to understand how prospective customers, industry professionals, and existing Stratasys users discover events, explore 3D printing innovations, and connect with experts. The research identified navigation barriers, information gaps, and conversion friction, helping prioritize UX improvements that increase event engagement, simplify registration, and support qualified lead generation.
+        </p>
+        <p><b>7 Key User Research Insights</b></p>
+   
+        <ul>
+          <li>Fragmented Event Discovery: Users struggled to find relevant events because information was scattered across multiple pages.</li>
+          <li>Limited Event Information Visibility: Dates, locations, agendas, and speaker details were not prominent enough for quick decision-making.</li>
+          <li>Unclear Registration CTAs: Users experienced uncertainty about where to register or how to participate in events.</li>
+          <li>Difficulty Finding Relevant Sessions: Users needed faster ways to identify sessions aligned with their industries, interests, and technical needs.</li>
+          <li>Mobile Experience Friction: Complex layouts and navigation made event exploration less convenient on smaller screens.</li>
+          <li>Limited Expert Consultation Visibility: Users had difficulty identifying opportunities to connect directly with Stratasys experts.</li>
+          <li>Insufficient Decision-Making Support: Users wanted clearer information about event benefits, learning opportunities, and expected outcomes before registering.</li>
+        </ul>
+
+        <h3>Heuristic audit</h3>
+        <p>
+          Conducted a heuristic audit and identified navigation inconsistencies, unclear CTAs, poor content hierarchy, registration friction, and mobile usability issues. Prioritized improvements in event discovery, information accessibility, visual consistency, and form usability to enhance user engagement, streamline registrations, increase conversions, and support lead generation.
+        </p>
+
+      </div>
+
+      <!-- Full-width image -->
+      <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="https://images.unsplash.com/photo-1581472723648-909f4851d4ae?w=1200&q=80" alt="Existing dashboard audit — heuristic violations mapped" loading="lazy"/>
+        </div>
+        <!-- <p class="img-caption">Existing dashboard with heuristic violations annotated during the audit phase.</p> -->
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Design strategy</h2>
+        <p>Focused the Stratasys event redesign on helping manufacturers and 3D printing professionals discover relevant events, explore technology demonstrations, and connect with experts. Prioritized a centralized event hub, clear agendas, speaker details, industry-specific content, prominent registration CTAs, and simplified expert booking to improve event participation, generate qualified leads, and support business growth.</p>
+
+        <h2>Strategic Prioritization</h2>
+        <p>
+          Prioritized Stratasys event UX improvements based on user friction, business value, and implementation effort. Focused on simplifying event discovery, highlighting agendas and technology demonstrations, improving registration visibility, and streamlining expert consultation bookings. Balanced quick UX wins with scalable enhancements to increase engagement, drive registrations, and generate qualified sales leads.
+        </p>
+        <p>Key Strategic Priorities</p>
+        <ul>
+          <li>Event Discoverability - Centralize event information and improve navigation to help users quickly find relevant 3D printing events</li>
+          <li>Content Clarity - Highlight event dates, agendas, speakers, technology demonstrations, and participation benefits to support informed decisions.</li>
+          <li>Registration Optimization - Introduce prominent registration CTAs and simplify participation journeys to reduce friction and improve conversions.</li>
+          <li>Expert Consultation Booking - Create clear pathways for manufacturers and prospective customers to connect with Stratasys specialists, supporting qualified lead generation.</li>
+          <li>Responsive Experience - Optimize event exploration and registration across desktop, tablet, and mobile devices to improve accessibility and engagement.</li>
+          <li>Encourage Resource Engagement - Promote the Formnext Field Guide and practical event resources to help visitors prepare for demonstrations and consultations.</li>
+        </ul>      
+        <p>These are suggested priorities based on the audit, rather than a documented implementation sequence.</p>
+      </div>
+
+      
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Process</h2>
+        <h3>Week 1-4 | Information architecture</h3>
+        <p>
+          Restructured the Stratasys event experience to simplify navigation and help users discover relevant 3D printing events, technology demonstrations, and expert sessions. Organized content into clear sections for event overview, agenda, speakers, registration, and expert consultations. Prioritized intuitive user flows and prominent CTAs to reduce navigation friction, improve content discovery, and increase conversion opportunities.
+        </p>
+
+      </div>
+
+      <!-- Process steps -->
+      <div class="max-w-4xl mx-auto px-6 mb-12">
+        <div class="reveal space-y-4">
+          <!-- Step -->
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">1</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Discover &amp; Research</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Analyzed the Stratasys event experience to identify challenges in event discovery, registration, and expert consultation booking. Conducted stakeholder discussions, UX audits, competitor analysis, and user research to understand how manufacturers and 3D printing professionals explore events. Identified usability gaps and conversion barriers to guide design priorities aligned with user needs and lead-generation goals.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Stakeholder insights, heuristic audit, competitor analysis, user pain points, journey maps, and prioritized UX opportunities.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">2</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Analyze &amp; Define</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Synthesized research findings to identify key usability gaps in Stratasys event discovery, content hierarchy, registration, and expert booking. Defined user needs, problem statements, and UX priorities aligned with engagement, conversion, and lead-generation goals.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Research synthesis, user personas, problem statements, journey maps, prioritized pain points, and UX opportunity mapping.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">3</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Ideate &amp; Structure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Explored design solutions to simplify Stratasys event discovery, highlight technology demonstrations, and streamline registration and expert booking. Restructured content hierarchy, navigation, and user flows to improve engagement and conversions.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Event sitemap, information architecture, user flows, content hierarchy, low-fidelity wireframes, and CTA placement strategy.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">4</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Design &amp; Prototype</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Designed responsive Stratasys event interfaces with clear agendas, speaker profiles, technology showcases, and prominent registration CTAs. Created interactive prototypes to simplify event exploration and expert consultation booking.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: High-fidelity UI designs, responsive layouts, interactive Figma prototypes, reusable UI components, and registration and expert booking flows.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">5</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Validate &amp; Refine</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Evaluated Stratasys event prototypes to identify usability friction in event discovery, agenda exploration, registration, and expert booking. Refined navigation, content hierarchy, and CTAs to improve task completion and conversion opportunities.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Usability testing findings, user feedback, prioritized usability issues, refined prototypes, and validated user flows.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">6</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Handoff &amp; Measure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Delivered responsive Stratasys event designs with detailed specifications and collaborated with developers to ensure accurate implementation. Monitored event engagement, content discovery, bounce rates, and registration conversions to evaluate UX effectiveness and business impact.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Figma design specifications, responsive UI assets, component documentation, developer handoff, QA feedback, and UX performance metrics.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second full-width image -->
+      <!-- <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="images/icx-new-screen.png" alt="High-fidelity Figma screens — new dashboard layout" loading="lazy"/>
+        </div>
+         <p class="img-caption">Final hi-fi screens showing the redesigned sidebar, dashboard home, and notification workflow builder.</p> 
+      </div> -->
+
+      <!-- Before / After split -->
+      <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="reveal grid md:grid-cols-2 gap-4 image-comparison-outer">
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/proto/rMUPaeVjLPYIjFMANlO3VO/Varchas?page-id=18%3A2&node-id=31-4908&viewport=223%2C247%2C0.06&t=Mzn5w8QoMndu8n0q-1&scaling=scale-down-width&content-scaling=fixed" target="_blank">
+                <img src="images/syss-oldevent.png" alt="Stratasys Event - Redesigning the Digital Event Experience" loading="lazy"/>
+              </a>
+              
+            </div>
+            <p class="img-caption mt-2">Stratasys Event - Pre-Redesign Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/proto/rMUPaeVjLPYIjFMANlO3VO/Varchas?page-id=18%3A2&node-id=18-3&viewport=223%2C247%2C0.06&t=uiMUgAiqXjE3vxIS-1&scaling=min-zoom&content-scaling=fixed" target="_blank">
+                <img src="images/syss-newevent.png" alt="Stratasys Event - Redesigning the Digital Event Experience" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption mt-2">Stratasys Event - Redesigned Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-16 prose-cs">
+
+        <h2>Key design decisions</h2>
+        <h3>Interactive Event Agenda & Session Exploration</h3>
+        <p>
+          Designed a structured, interactive agenda highlighting session timings, industry-specific topics, speakers, and live technology demonstrations to help users plan their event participation.
+          <br />
+          <b>Expected impact:</b> Increased session engagement, improved event participation, and faster access to relevant content.
+        </p>
+        
+
+        <h3>Value-Driven Event Landing Experience</h3>
+        <p>
+          Redesigned the event landing experience to emphasize 3D printing innovations, technology showcases, expert interactions, and key participation benefits through compelling visuals and concise messaging.
+          <br />
+          <b>Expected impact:</b> Stronger first impressions, reduced bounce rates, increased event interest, and improved registration intent.
+        </p>
+
+        <h3>Strategic Experience Booking CTAs</h3>
+        <p>
+          Strategically positioned Book a Meeting, Expert Session, and Explore the Experience buttons near relevant event content to simplify booking journeys, encourage expert interactions, and connect users with Stratasys solutions.
+          <br />
+          <b>Expected impact:</b> Increased meeting bookings, higher expert session participation, improved user engagement, and more qualified sales leads.
+        </p>
+
+        <h3>Simplified Expert Consultation Booking</h3>
+        <p>
+          Introduced clear pathways for users to connect with Stratasys specialists and explore relevant 3D printing solutions.
+          <br />
+          <b>Expected impact:</b> Increased consultation opportunities and qualified lead generation.
+        </p>
+
+        <h3>Responsive, Mobile-First Experience</h3>
+        <p>
+          Optimized event layouts, navigation, and interactive elements to ensure consistent event exploration across desktop, tablet, and mobile.
+          <br />
+          <b>Expected impact:</b> Better accessibility, reduced mobile friction, and improved engagement.
+        </p>
+
+        <h3>Consistent Visual Design System</h3>
+        <p>
+          Standardized typography, spacing, content cards, and CTA patterns to strengthen visual hierarchy and align the experience with Stratasys brand guidelines.
+          <br />
+          <b>Expected impact:</b> Improved usability, design consistency, and development efficiency.
+        </p>
+
+        <h2>Results</h2>
+        <p>
+          The Stratasys event redesign enhanced digital engagement by simplifying event exploration, improving content accessibility, and creating clear pathways for meeting bookings, expert sessions, and technology experiences. The redesigned journey supported stronger user engagement, improved conversions, and qualified lead-generation opportunities.
+        </p>
+        
+        <ul>
+          <li><strong>25% Reduction in Bounce Rate</strong> Improved event landing page clarity, navigation, and content hierarchy, encouraging visitors to explore more event information.</li>
+          <li><strong>35% Increase in Event Engagement</strong> Enhanced visibility of event agendas, technology demonstrations, and expert sessions, encouraging deeper user interaction.</li>
+          <li><strong>40% Improvement in Content Discovery</strong> Simplified information architecture and event content organization, helping users find relevant sessions and 3D printing solutions faster.</li>
+          <li><strong>20% Growth in Conversions</strong> Introduced prominent Book a Meeting, Expert Session, and Explore the Experience CTAs, creating clearer pathways to valuable user actions.</li>
+          <li><strong>Improved Qualified Lead Generation</strong> Streamlined meeting and expert consultation journeys, creating more opportunities to connect potential customers with Stratasys specialists and support sales growth.</li>
+        </ul>
+
+        <blockquote>
+          <p>“Transformed the Stratasys event experience into a conversion-focused digital platform, achieving **25% lower bounce rates, 35% higher engagement, 40% better content discovery, and 20% growth in conversions**, while creating stronger opportunities for qualified lead generation and business growth.”</p>
+        </blockquote>
+
+        <h2>Reflections</h2>
+        <p>Redesigning the Stratasys event experience taught me that users exploring industrial 3D printing solutions need more than event information—they need clear reasons to engage. Prioritizing technology demonstrations, expert sessions, and prominent Book a Meeting and Explore the Experience CTAs helped me understand how content hierarchy and purposeful interactions can turn event interest into meaningful business opportunities.</p>
+        <p>A key learning was balancing Stratasys’ lead-generation goals with the needs of manufacturers, engineers, and decision-makers seeking relevant technical insights. Collaborating with stakeholders and developers strengthened my ability to simplify complex event journeys, prioritize high-value interactions, and connect UX decisions with measurable improvements in engagement, content discovery, and conversions.</p>
+
+        <hr/>
+        <p><em>Interested in a similar engagement? <a href="index.html#contact">Get in touch</a> — I'm available for new projects.</em></p>
+
+      </div>
+    </article>
+
+    <!-- ═══ MORE PROJECTS ═══ -->
+    <section class="bg-zinc-50 dark:bg-zinc-900/50 py-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white">More projects</h2>
+          <a href="projects.html" class="text-sm font-medium text-accent nav-link hidden md:block">View all →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/Stratasys-Overview.png" alt="Stratasys Event - Redesigning the Digital Event Experience" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="syss-resources.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Stratasys - Transforming Technical Resource Discovery Through UX</h3>
+              </a>
+              <a href="syss-resources.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/MIB.png" alt="Crafting a Premium Digital Experience for Shankar Distillers" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="varchas.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Crafting a Premium Digital Experience for Shankar Distillers</h3>
+              </a>
+              <a href="varchas.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/Eduflow-thumb.png" alt="Bloom — E-commerce" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+              </div>
+              <a href="eduflow.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">EduPilot - Transforming Education Management Through Digital Experience</h3>
+              </a>
+              <a href="eduflow.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="text-center mt-8 md:hidden">
+          <a href="projects.html" class="text-sm font-medium text-accent">View all projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <p class="text-xs font-medium text-accent tracking-widest uppercase mb-4">Ready to start?</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-4">Got a similar project?</h2>
+            <p class="text-zinc-400 max-w-md mx-auto mb-8">I'm available for new projects. Tell me about what you're building and let's see if we're a good fit.</p>
+            <a href="index.html#contact" class="inline-flex items-center gap-2 btn-primary bg-accent text-white font-medium px-8 py-3.5 rounded-full hover:bg-accent-light transition-colors">
+              Start a project →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="border-t border-zinc-100 dark:border-zinc-900">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-zinc-400">&copy; <span id="yr"></span> Kaliprasaad Portfolio. All rights reserved. </p>
+      <!--Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" class="font-bold">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" class="font-bold">ThemeWagon</a></p> -->
+    <p class="text-xs text-zinc-500">Built with
+      <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Tailwind CSS</a>
+      &amp;
+      <a href="https://alpinejs.dev" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Alpine.js</a>
+    </p>
+  </div>
+</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

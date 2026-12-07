@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{
+  dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),
+  scrolled: false,
+  mobileMenu: false,
+  progress: 0
+}" :class="{'dark':dark}" x-init="
+  $watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+  window.addEventListener('scroll', () => {
+    scrolled = window.scrollY > 20;
+    progress = Math.min(100, Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100));
+  }, { passive: true });
+" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Novu — SaaS Dashboard redesign case study by Eliott. How a full UX overhaul reduced cognitive load by 40% and improved trial-to-paid conversion."/>
+  <meta name="author" content="Eliott"/>
+  <meta property="og:title" content="Novu — SaaS Dashboard · Case Study by Eliott"/>
+  <meta property="og:type" content="article"/>
+  <title>Casestudy - iConnectX - Designing Connected Experiences For Nonprofits</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <link href="css/casestudy.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+          colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+        }
+      }
+    }
+  </script>
+
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+
+  <!-- Reading progress bar -->
+  <div class="progress-bar" :style="`width:${progress}%`" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- === NAV === -->
+  <header class="fixed top-0.5 left-0 right-0 z-50 transition-all duration-300"
+    :class="scrolled ? 'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight z-10">
+        <span class="text-zinc-900 dark:text-white text-accent">Kaliprasad</span><span class=""> Portfolio</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
+        <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
+        <li><a href="projects.html" class="nav-link text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="index.html#reviews" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="s==='reviews'?'on !text-zinc-900 dark:!text-white':''">Reviews</a></li>
+        <li><a href="blog.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button @click="dark=!dark"
+          class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          :aria-label="dark ? 'Light mode' : 'Dark mode'">
+          <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <a href="resume/Kaliprasaad-UX.pdf" class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors" target="_blank">
+          Download Resume <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
+          <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div x-show="mobileMenu" x-cloak
+      x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium" role="list">
+        <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="blog.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Blog</a></li>
+        <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══ CASE STUDY HEADER -->
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+
+        <!-- Back link -->
+        <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent transition-colors mb-8">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+          Back to projects
+        </a>
+
+        <!-- Tags + date -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Figma</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Wireframe</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Design System</span>
+          <span class="text-xs text-zinc-400 ml-1">2018 - 2020 | 2 year (3 versions)</span>
+        </div>
+
+        <h1 class="reveal font-display font-bold text-4xl md:text-5xl lg:text-6xl text-zinc-900 dark:text-white leading-tight mb-6">
+          iConnectX - Designing Connected Experiences For Nonprofits 
+        </h1>
+
+        <!-- <p class="reveal d1 text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-4xl">
+          iConnectX is the industry leading technology provider for nonprofits and businesses to succeed in their fundraising. From online auctions to event ticketing and Text-To-Give/Donations. Started in 2017, iConnectX is a product of Sqwirrel LLC, a Bloomfield Hills, Michigan company. Since inception, the team has been committed to supporting nonprofits by providing them with technology to raise funds and support their cause.
+        </p> -->
+
+        <!-- Meta row -->
+        <div class="reveal d2 grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Client</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">V2soft Pvt. Ltd</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Lead UI/UX Designer</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Timeline</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Aug 2018 - Sept 2020</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Deliverables</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Figjam, Miro, Figma, HTML/CSS, Bootstrap</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══ HERO IMAGE ═══ -->
+      <div class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="reveal photo-frame w-full h-72 md:h-[480px] rounded-3xl banner">
+          <img src="images/iConnectX-banner.png" class="banner" alt="Novu — SaaS Dashboard redesign hero" loading="eager"/>
+        </div>
+      </div>
+
+      <!-- ═══ RESULTS BANNER ═══ -->
+      <div class="max-w-4xl mx-auto px-6 mb-16">
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">-25%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Lower Operational Costs</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">+35%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Faster Event Setup</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">-40%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Fewer Setup Errors</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">+15%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Higher Revenue Opportunity</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ARTICLE BODY ═══ -->
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>The brief</h2>
+        <!-- <p>iConnectX is a digital fundraising and event management platform that enables nonprofit organizations to manage online auctions, ticketed events, donations, corporate sponsorships, and live bidding through a unified ecosystem.</p>
+        <p>The goal was to redesign the platform into an intuitive, scalable, and user-centric experience that simplifies event management, improves administrator productivity, reduces operational complexity, and supports fundraising growth.</p> -->
+
+        <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5">
+          iConnectX is an enterprise fundraising platform that empowers nonprofits and businesses to manage online auctions, event ticketing, donations, sponsorships, and fundraising campaigns through a unified digital experience.
+        </p>  
+        <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5">
+          As <strong>Lead UX/Product Designer,</strong> I drove the redesign strategy by identifying critical usability gaps, evaluating complex administrator workflows, and aligning user needs with business objectives. I took ownership of the end-to-end design process, from research and information architecture to interaction design, prototyping, and validation, collaborating with stakeholders and development teams to deliver scalable solutions.
+        </p>
+        <!--<p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5">
+          <strong>My key design decisions</strong> focused on simplifying event configuration, centralizing management workflows, improving event readiness visibility, and introducing contextual actions. By establishing consistent interaction patterns and reusable components, I strengthened feature discoverability, reduced operational complexity, and created a more intuitive experience across auctions, ticketing, sponsorships, and reporting.
+        </p> -->
+        <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5">
+          <strong>Business Impact:</strong> The redesigned experience established a scalable product foundation designed to accelerate event activation, improve administrator productivity, reduce support dependency, and increase operational efficiency. By connecting UX strategy with business priorities, I helped position iConnectX for improved product adoption, stronger customer experiences, and sustainable platform growth.
+        </p>
+
+      </div>
+
+      <!-- Challenges and Solutions -->
+
+      <div class="max-w-5xl mx-auto mb-12 challanges-solutions prose-cs">
+        <div class="heading-row">
+          <div class="heading">Challenges</div>
+          <div class="heading">Solutions</div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Complex Event and Auction Configuration Increasing Administrative Costs and Delaying Fundraising Campaign Launches
+          </div>
+          <div class="Solutions">
+            Guided Event Creation Workflows with Logical Information Grouping and Simplified Configuration Steps
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Lengthy and Form-Heavy Configuration Processes Creating Barriers to Nonprofit Customer Onboarding
+          </div>
+          <div class="Solutions">
+            Simplified Onboarding Experience with Progressive Disclosure, Structured Forms and Intuitive Navigation
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Inconsistencies Between Administrator Configuration and Donor Experiences Affecting Fundraising Conversion Potential
+          </div>
+          <div class="Solutions">
+            Contextual Donor Previews Enabling Administrators to Validate Auction, Ticketing and Event Information Before Publishing
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Increasing Product Complexity and Support Dependency Affecting Operational Costs and SaaS Scalability
+          </div>
+          <div class="Solutions">
+            Scalable Design System with Reusable Components, Standardized Interactions and Consistent Validation Mechanisms
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Complex Management of Auction Items and Event Tickets Increasing Administrative Workload
+          </div>
+          <div class="Solutions">
+            Centralized Management Interface for Auction Items, Ticket Categories and Sponsorship Packages
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Visibility of Auction Deadlines and Bidding Status Reducing Competitive Bidding Opportunities
+          </div>
+          <div class="Solutions">
+            Prominent Auction Countdown Timers, Bid Status Indicators and Contextual Bidding Notifications
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Complex Auction Bidding Experience Limiting Bidder Participation and Fundraising Revenue
+          </div>
+          <div class="Solutions">
+            Simplified Bidding Interface with Clear Bid Values, Auction Status and Prominent Bidding Actions
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <!-- <blockquote>
+          <p>The existing platform faced usability challenges due to complex workflows, fragmented navigation, inconsistent UI patterns, and limited operational visibility. These issues created friction in event configuration, increased administrative effort, and introduced potential risks to campaign activation and business growth.</p>
+        </blockquote> -->
+
+        <h2>Discovery & research</h2>
+        <h3>User interviews</h3>
+        <p>Evaluated the existing iConnectX fundraising platform to identify usability gaps, workflow inefficiencies, and barriers to administrator productivity. Analyzed navigation patterns, information architecture, event configuration, and feature discoverability to understand user friction. Translated UX findings into strategic design opportunities focused on simplifying event management, reducing cognitive load, improving operational visibility, and aligning user needs with business growth objectives.</p>
+        <p><b>5 Key User Research Insights</b></p>
+   
+        <ul>
+          <li>Complex User Workflows: Identified lengthy, form-heavy event configuration processes that increased cognitive load and administrative effort.</li>
+          <li>Navigation & Discoverability Issues: Found fragmented navigation and inconsistent interaction patterns that made essential features difficult to locate.</li>
+          <li>Information Architecture Gaps: Identified poorly grouped content and limited hierarchy that complicated event management and task completion.</li>
+          <li>Limited Operational Visibility: Discovered insufficient progress indicators, event readiness information, and contextual feedback, making it difficult to track completion.</li>
+          <li>Business & User Experience Alignment: Identified opportunities to simplify workflows, improve feature adoption, reduce operational friction, and accelerate fundraising campaign launches.</li>
+        </ul>
+
+        <h3>Heuristic audit</h3>
+        <p>
+          Conducted a heuristic evaluation of iConnectX using Nielsen’s 10 usability principles. Identified gaps in navigation, consistency, system visibility, error prevention, and cognitive load. Prioritized UX improvements to simplify workflows, improve task efficiency, and support business growth.
+        </p>
+
+      </div>
+
+      <!-- Full-width image -->
+      <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="https://images.unsplash.com/photo-1581472723648-909f4851d4ae?w=1200&q=80" alt="Existing dashboard audit — heuristic violations mapped" loading="lazy"/>
+        </div>
+        <p class="img-caption">Existing dashboard with heuristic violations annotated during the audit phase.</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Design strategy</h2>
+        <p>My design strategy focused on three fundamental principles: simplifying complex workflows, creating consistent and transparent experiences, and driving product adoption through intuitive, action-oriented design. These principles guided the transformation of iConnectX into a scalable, efficient, and business-focused fundraising management platform.</p>
+
+      </div>
+
+      <!-- 3-column principles -->
+      <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="reveal grid md:grid-cols-3 gap-5">
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <div class="w-10 h-10 bg-orange-50 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Simplify Complexity Through User-Centered Workflows</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Transform complex, form-heavy processes into intuitive, step-by-step experiences using progressive disclosure, logical information grouping, and clear navigation.</p>
+          </div>
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <div class="w-10 h-10 bg-orange-50 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Design for Clarity, Consistency & Operational Visibility</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Establish a scalable design system with consistent interaction patterns, clear visual hierarchy, contextual feedback, and centralized dashboards to improve usability and decision-making.</p>
+          </div>
+          <div class="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <div class="w-10 h-10 bg-orange-50 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-zinc-900 dark:text-white mb-2" style="font-size:1rem;margin:0 0 .5rem;color:inherit;">Drive Product Adoption Through Action-Oriented Experiences</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed" style="margin:0;color:inherit;">Prioritize essential features, improve discoverability, and introduce contextual actions, readiness indicators, and guided interactions that help administrators confidently complete critical tasks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Process</h2>
+        <h3>Week 1-6 | Information architecture</h3>
+        <p>
+          I structured the iConnectX redesign around a six-week UX process covering discovery, research, heuristic evaluation, information architecture, ideation, UI design, validation, and developer handoff. Each phase focused on resolving critical usability challenges, simplifying event management workflows, improving administrator efficiency, and aligning design decisions with business objectives and measurable success criteria.
+        </p>
+
+      </div>
+
+      <!-- Process steps -->
+      <div class="max-w-4xl mx-auto px-6 mb-12">
+        <div class="reveal space-y-4">
+          <!-- Step -->
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">1</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Discover &amp; Research</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Existing product audit, user pain points, business requirements, stakeholder alignment.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Research findings & problem definition</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">2</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Analyze &amp; Define</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Heuristic evaluation, workflow analysis, information architecture gaps, UX priorities.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Problem statements & design principles</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">3</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Ideate &amp; Structure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Simplified user journeys, task flows, navigation structure, low-fidelity wireframes.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: User flows & wireframes</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">4</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Design &amp; Prototype</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">High-fidelity UI, reusable components, dashboard layouts, interactive prototypes.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: UI designs & clickable prototypes</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">5</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Validate &amp; Refine</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Usability testing, task-based evaluation, feedback analysis, design iterations.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Validated designs & refinements</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">6</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Handoff &amp; Measure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Design documentation, developer collaboration, QA support, KPI measurement planning.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Design handoff & success metrics</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second full-width image -->
+      <!-- <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="images/icx-new-screen.png" alt="High-fidelity Figma screens — new dashboard layout" loading="lazy"/>
+        </div>
+        <p class="img-caption">Final hi-fi screens showing the redesigned sidebar, dashboard home, and notification workflow builder.</p> 
+      </div> -->
+
+      <!-- Before / After split -->
+      <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="reveal grid md:grid-cols-2  image-comparison-outer">
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://xd.adobe.com/view/cfc09f2b-9734-444d-b611-613e4d9368dd-9a93/" target="_blank">
+                <img src="images/icx-old.png" alt="iConnectX - Designing Connected Experiences For Nonprofits" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption">Nonprofit Admin - Pre-Redesign Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://xd.adobe.com/view/9327a70f-99fe-41d0-880c-1b8e49739362-c674/" target="_blank">
+                <img src="images/icx-user-old.png" alt="iConnectX - Designing Connected Experiences For Nonprofits" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption">Nonprofit User - Pre-Redesign Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/design/5TTjRhDHQa3DpPtxJujpoj/Portfolio-Redesign-Pages?node-id=0-1&t=BNA4nT5pmo1u7sCF-1" target="_blank">
+                <img src="images/icx-admin-new.png" alt="iConnectX - Designing Connected Experiences For Nonprofits" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption">Nonprofit Admin - Redesigned Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/design/5TTjRhDHQa3DpPtxJujpoj/Portfolio-Redesign-Pages?node-id=0-1&t=BNA4nT5pmo1u7sCF-1" target="_blank">
+                <img src="images/icx-user-new.png" alt="iConnectX - Designing Connected Experiences For Nonprofits" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption">Nonprofit User - Redesigned Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-16 prose-cs">
+
+        <h2>Key design decisions</h2>
+        <h3>Shifted from Screen-Based Navigation to Workflow-Based Design</h3>
+        <p>
+          I prioritized a guided event creation journey over isolated configuration screens, helping administrators understand their current step and the next required action.
+          <br />
+          <b>Expected impact:</b> Faster onboarding, improved task completion and reduced navigation friction.
+        </p>
+        
+
+        <h3>Introduced a Centralized Operational Workspace</h3>
+        <p>
+          I organized auction, ticketing, sponsorship and event operations into contextual modules, making related information and actions accessible within the same workspace.
+          <br />
+          <b>Expected impact:</b> Higher administrative productivity and improved feature discoverability.
+        </p>
+
+        <h3>Made System Status and Readiness Visible</h3>
+        <p>
+          I introduced progress indicators, completion percentages, configuration checks and actionable status messages to help administrators identify unfinished tasks before publishing.
+          <br />
+          <b>Expected impact:</b> Fewer configuration errors, greater user confidence and improved launch readiness.
+        </p>
+
+        <h3>Applied Progressive Disclosure and Visual Hierarchy</h3>
+        <p>
+          I replaced competing visual elements and dense forms with structured cards, clear headings, contextual controls and focused actions.
+          <br />
+          <b>Expected impact:</b> Reduced cognitive load, improved readability and more efficient decision-making.
+        </p>
+
+        <h3>Connected Admin Configuration with the Donor Experience</h3>
+        <p>
+          I introduced contextual donor previews to help administrators evaluate how auction details, event schedules and ticketing information would appear to public-facing users.
+          <br />
+          <b>Expected impact:</b> Better content accuracy, fewer publishing revisions and a more consistent donor experience.
+        </p>
+
+        <h3>Established Scalable and Consistent Interaction Patterns</h3>
+        <p>
+          I adopted reusable layouts, standardized form controls, status indicators and consistent primary actions across complex event-management workflows.
+          <br />
+          <b>Expected impact:</b> Greater interface consistency, easier maintenance and improved scalability.
+        </p>
+
+        <h2>Results</h2>
+        <p>
+          The iConnectX redesign transformed complex, fragmented workflows into an intuitive, scalable fundraising platform. 
+          Improved navigation, streamlined event setup, real-time visibility, and consistent UI patterns created opportunities to enhance productivity, 
+          reduce errors, and accelerate campaign launches.
+        </p>
+        
+        <ul>
+          <li><strong>Improved Workflow Efficiency:</strong> Simplified auction, ticketing, and event configuration through structured, task-oriented workflows.</li>
+          <li><strong>Reduced Cognitive Load:</strong> Introduced clearer information hierarchy, progressive disclosure, and intuitive navigation.</li>
+          <li><strong>Enhanced Operational Visibility:</strong> Added real-time status indicators, publishing-readiness checks, and centralized event management.</li>
+          <li><strong>Improved User Confidence:</strong> Integrated contextual previews, validation feedback, and consistent interaction patterns.</li>
+          <li><strong>Greater Business Scalability:</strong> Established reusable design components to support faster feature expansion, improved product adoption, and fundraising growth opportunities.</li>
+          
+        </ul>
+
+        <blockquote>
+          <p>"Influenced stakeholders to shift from feature-driven development to user-centered product strategy. By identifying usability gaps and demonstrating the business value of simplified workflows, intuitive navigation, and scalable design systems, he helped reshape product priorities. His strategic design decisions established a foundation for improving user adoption, operational efficiency, faster campaign launches, and sustainable product growth."</p>
+        </blockquote>
+
+        <h2>Reflections</h2>
+        <p>Redesigning iConnectX reinforced my belief that effective UX goes beyond visual improvements. The biggest challenge was simplifying complex fundraising workflows without compromising functionality. By prioritizing user needs, improving information architecture, and introducing guided interactions, I learned how thoughtful design decisions can align usability with business objectives.</p>
+        <p>This project strengthened my strategic thinking and systems-level design approach. It highlighted the importance of balancing user efficiency, operational scalability, and business growth while creating intuitive, consistent experiences.</p>
+
+        <hr/>
+        <p><em>Interested in a similar engagement? <a href="index.html#contact">Get in touch</a> — I'm available for new projects.</em></p>
+
+      </div>
+    </article>
+
+    <!-- ═══ MORE PROJECTS ═══ -->
+    <section class="bg-zinc-50 dark:bg-zinc-900/50 py-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white">More projects</h2>
+          <a href="projects.html" class="text-sm font-medium text-accent nav-link hidden md:block">View all →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/Stratasys-Event.png" alt="CompanyTRAK - Track exposure and create safer workplaces" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="syss-event.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Stratasys Event - Redesigning the Digital Event Experience</h3>
+              </a>
+              <a href="syss-event.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/MIB.png" alt="Crafting a Premium Digital Experience for Shankar Distillers" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="varchas.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Varchas - Elevating the Premium Whisky Digital Experience</h3>
+              </a>
+              <a href="varchas.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/Eduflow-thumb.png" alt="EduPilot - Transforming Education Management Through Digital Experience" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+              </div>
+              <a href="eduflow.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">EduPilot - Transforming Education Management Through Digital Experience</h3>
+              </a>
+              <a href="eduflow.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="text-center mt-8 md:hidden">
+          <a href="projects.html" class="text-sm font-medium text-accent">View all projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <p class="text-xs font-medium text-accent tracking-widest uppercase mb-4">Ready to start?</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-4">Got a similar project?</h2>
+            <p class="text-zinc-400 max-w-md mx-auto mb-8">I'm available for new projects. Tell me about what you're building and let's see if we're a good fit.</p>
+            <a href="index.html#contact" class="inline-flex items-center gap-2 btn-primary bg-accent text-white font-medium px-8 py-3.5 rounded-full hover:bg-accent-light transition-colors">
+              Start a project →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="border-t border-zinc-100 dark:border-zinc-900">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-zinc-400">&copy; <span id="yr"></span> Kaliprasaad Portfolio. All rights reserved. </p>
+      <!--Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" class="font-bold">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" class="font-bold">ThemeWagon</a></p> -->
+    <p class="text-xs text-zinc-500">Built with
+      <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Tailwind CSS</a>
+      &amp;
+      <a href="https://alpinejs.dev" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Alpine.js</a>
+    </p>
+  </div>
+</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

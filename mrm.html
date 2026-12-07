@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{
+  dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),
+  scrolled: false,
+  mobileMenu: false,
+  progress: 0
+}" :class="{'dark':dark}" x-init="
+  $watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+  window.addEventListener('scroll', () => {
+    scrolled = window.scrollY > 20;
+    progress = Math.min(100, Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100));
+  }, { passive: true });
+" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Novu — SaaS Dashboard redesign case study by Eliott. How a full UX overhaul reduced cognitive load by 40% and improved trial-to-paid conversion."/>
+  <meta name="author" content="Eliott"/>
+  <meta property="og:title" content="Novu — SaaS Dashboard · Case Study by Eliott"/>
+  <meta property="og:type" content="article"/>
+  <title>Casestudy - MRM - Redefining the Carbon Circular Economy Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <link href="css/casestudy.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+          colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+        }
+      }
+    }
+  </script>
+
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+
+  <!-- Reading progress bar -->
+  <div class="progress-bar" :style="`width:${progress}%`" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- === NAV === -->
+  <header class="fixed top-0.5 left-0 right-0 z-50 transition-all duration-300"
+    :class="scrolled ? 'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight z-10">
+        <span class="text-zinc-900 dark:text-white text-accent">Kaliprasad</span><span> Portfolio</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
+        <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
+        <li><a href="projects.html" class="nav-link text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="index.html#reviews" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="s==='reviews'?'on !text-zinc-900 dark:!text-white':''">Reviews</a></li>
+        <li><a href="blog.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button @click="dark=!dark"
+          class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          :aria-label="dark ? 'Light mode' : 'Dark mode'">
+          <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <a href="resume/Kaliprasaad-UX.pdf" class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors" target="_blank">
+          Download Resume <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
+          <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div x-show="mobileMenu" x-cloak
+      x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium" role="list">
+        <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Case Studies</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="blog.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Blog</a></li>
+        <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!--  CASE STUDY HEADER -->
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+
+        <!-- Back link -->
+        <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent transition-colors mb-8">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+          Back to projects
+        </a>
+
+        <!-- Tags + date -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Figma</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Wireframe</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Design System</span>
+          <span class="text-xs text-zinc-400 ml-1">2019 - 2020 | 4 weeks</span>
+        </div>
+
+        <h1 class="reveal font-display font-bold text-4xl md:text-5xl lg:text-6xl text-zinc-900 dark:text-white leading-tight mb-6">
+          MRM - Redefining the Carbon Circular Economy Experience
+        </h1>
+
+        <!-- <p class="reveal d1 text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-4xl">
+          The Circular Carbon Economy (CCE) website redesign transformed a traditional, content-heavy platform into a modern, intuitive digital experience. The focus was on improving navigation, information architecture, content accessibility, and visual storytelling.
+          <br />
+          The redesign introduced interactive frameworks, structured content journeys, and engaging visuals to strengthen global visibility, improve stakeholder engagement, build institutional credibility, and support sustainability initiatives.
+        </p> -->
+
+        <!-- Meta row -->
+        <div class="reveal d2 grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Client</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">V2soft Pvt Ltd</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Individual Contributor <br /> Global UX Designer</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Timeline</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Dec 2019 - Jan 2020</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Deliverables</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">UX Audit, Content Strategy, Search & Filter UX, IA, Search & Filter UX</p>
+          </div>
+        </div>
+      </header>
+
+      <!--  HERO IMAGE  -->
+      <div class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="reveal photo-frame w-full h-72 md:h-[480px] rounded-3xl banner">
+          <img src="images/mrm-banner.png" class="banner" alt="MRM - Redefining the Carbon Circular Economy Experience" loading="eager"/>
+        </div>
+      </div>
+
+      <!-- RESULTS BANNER -->
+      <div class="max-w-4xl mx-auto px-6 mb-16">
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">+35%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Stakeholder Engagement</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">+50%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Global Reach</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">+40%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Content Discovery</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">+35%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">Stakeholder Engagement</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ARTICLE BODY ═══ -->
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>The brief</h2>
+        <p>The MRM redesign focused on transforming complex workflows into an intuitive, efficient, and scalable digital experience. The objective was to address usability challenges, simplify navigation, improve information architecture, and align user needs with business goals to enhance productivity and product adoption.</p>
+        <p>As a Senior UX Designer with 12+ years of experience, I led UX strategy, research, workflow optimization, wireframing, prototyping, and design validation. I collaborated with stakeholders, product managers, and developers to prioritize improvements, establish consistent interaction patterns, and deliver user-centered solutions.</p>
+        <p>The redesign aimed to drive measurable business impact by reducing task completion time, minimizing user errors, improving feature discoverability, and increasing operational efficiency. Scalable design components also supported faster development, reduced maintenance efforts, and long-term product growth.</p>
+
+      </div>
+
+      <!-- Challenges and Solutions -->
+
+      <div class="max-w-5xl mx-auto mb-12 challanges-solutions">
+        <div class="heading-row">
+          <div class="heading">Challenges</div>
+          <div class="heading">Solutions</div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Complex Navigation and Fragmented Information Limiting Global Stakeholder Engagement
+          </div>
+          <div class="Solutions">
+            Simplified Information Architecture with Intuitive Discovery Pathways Across Sustainability Initiatives, Resources and Events
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Content-Heavy Digital Experience Weakening Institutional Credibility and Global Brand Positioning
+          </div>
+          <div class="Solutions">
+            Immersive Visual Storytelling Communicating Saudi Arabia's Sustainability Vision and Environmental Initiatives
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Accessibility and Cross-Device Usability Barriers Restricting International Reach and Stakeholder Inclusion
+          </div>
+          <div class="Solutions">
+            Responsive and Accessible Design Framework with Consistent UI Patterns and Scalable Content Layouts
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Growing Content Management Complexity Increasing Operational Effort and Maintenance Costs
+          </div>
+          <div class="Solutions">
+            Scalable Design System with Reusable Components, Modular Layouts and Standardized Content Templates
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Organic Search Visibility Restricting Global Reach and Sustainability Awareness
+          </div>
+          <div class="Solutions">
+            SEO-Friendly Content Architecture with Structured Topics, Descriptive Metadata and Optimized Content Hierarchy
+          </div>
+        </div>
+        <div class="Problem">
+          <div class="Challenges">
+            Limited Global Awareness of Saudi Arabia's Circular Carbon Economy Initiatives Affecting International Recognition
+          </div>
+          <div class="Solutions">
+            Strategic Digital Storytelling Highlighting National Sustainability Goals, CCE Initiatives and Global Contributions
+          </div>
+        </div>
+        
+        
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+        <blockquote>
+          <p>The key challenges were complex navigation, content-heavy layouts, limited visual engagement, poor discoverability of publications, and unclear user journeys, restricting stakeholder interaction.</p>
+        </blockquote>
+
+        <h2>Discovery & research</h2>
+        <h3>User interviews</h3>
+        <p>
+          The MRM website research focused on understanding how prospective customers navigate the website, discover services, evaluate business credibility, and initiate inquiries. I explored visitor expectations, content clarity, navigation challenges, and mobile browsing behavior to identify potential usability barriers. These insights helped shape a content-first UX strategy focused on improving information hierarchy, service discoverability, responsive accessibility, and conversion opportunities while aligning the website experience with business objectives.
+        </p>
+        <p><b>7 Key User Research Insights</b></p>
+   
+        <ul>
+          <li>Unclear Navigation & Content Discovery: Visitors may struggle to locate relevant business information when navigation labels and content categories lack clarity.</li>
+          <li>Limited Service Information Clarity: Prospective customers need clear explanations of MRM's offerings, capabilities, and business value before making contact.</li>
+          <li>Weak Visual Hierarchy & Readabilit: Dense content, inconsistent typography, and limited visual separation can make important information difficult to scan.</li>
+          <li>Mobile Browsing Experience: Visitors accessing the website through smartphones expect readable content, accessible navigation, and responsive layouts.</li>
+          <li>Business Credibility & Trust Signals: Visitors need sufficient information about the organization, its expertise, and its capabilities to feel confident initiating a business relationship.</li>
+          <li>Limited Visibility of Contact Actions: Inconsistent placement or unclear contact options can create friction for visitors interested in requesting information.</li>
+          <li>Difficulty Evaluating Business Value: Visitors need to understand what differentiates MRM and how its services address their requirements without extensive browsing.</li>
+        </ul>
+
+        <h3>Heuristic audit</h3>
+        <p>
+          I conducted a heuristic evaluation of the MRM static website using Nielsen’s usability principles, focusing on navigation clarity, information architecture, visual hierarchy, content readability, responsive behavior, and accessibility. The audit identified potential friction points in service discoverability, inconsistent design patterns, unclear calls to action, and limited visibility of trust-building content. 
+          <br />
+          I prioritized UX improvements based on user impact, business value, and implementation feasibility to strengthen website usability, brand credibility, visitor engagement, and lead-generation opportunities.
+        </p>
+
+      </div>
+
+      <!-- Full-width image -->
+      <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="https://images.unsplash.com/photo-1581472723648-909f4851d4ae?w=1200&q=80" alt="Existing dashboard audit — heuristic violations mapped" loading="lazy"/>
+        </div>
+        <!-- <p class="img-caption">Existing dashboard with heuristic violations annotated during the audit phase.</p> -->
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Design strategy</h2>
+        <p>
+          My design strategy focused on simplifying information architecture, improving visual hierarchy, strengthening brand consistency, and delivering responsive, accessible experiences. I prioritized service discoverability, clear messaging, and conversion-focused CTAs to enhance engagement, build credibility, and drive business inquiries.
+        </p>
+
+        <h2>Strategic Prioritization</h2>
+        <p>
+          I prioritized UX improvements based on user needs, business objectives, and implementation feasibility. Key focus areas included simplifying navigation, improving content discoverability, strengthening visual hierarchy, optimizing responsive layouts, and highlighting conversion opportunities. This ensured design efforts delivered maximum user value while supporting brand credibility, visitor engagement, and business growth.
+        </p>
+        <p>Key Strategic Priorities</p>
+        <ul>
+          <li>Simplified Information Architecture - Restructure website navigation and content hierarchy to help visitors discover essential information, services, and company details with minimal effort.</li>
+          <li>Clear Value Proposition & Messaging - Communicate MRM's business offerings, expertise, and differentiators through concise messaging that helps visitors quickly understand the company's value.</li>
+          <li>Improved Visual Hierarchy - Establish consistent typography, spacing, content grouping, and visual emphasis to improve readability and make important information easier to scan.</li>
+          <li>Consistent Brand Experience - Create a cohesive visual language through standardized colors, typography, imagery, and reusable UI components to strengthen brand recognition and credibility.</li>
+          <li>Responsive & Accessible Experience - Optimize website layouts for desktop, tablet, and mobile while improving readability, navigation accessibility, contrast, and interaction usability.</li>
+          <li>Enhanced Content Discoverability - Organize service descriptions, business information, and supporting content into meaningful sections, helping visitors find relevant information faster.</li>
+          <li>Conversion-Focused Design - Strategically position contact information and contextual calls to action to reduce inquiry friction, encourage engagement, and generate potential business leads.</li>
+        </ul>      
+        <p>These are suggested priorities based on the audit, rather than a documented implementation sequence.</p>
+      </div>
+
+      
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+
+        <h2>Process</h2>
+        <h3>Week 1-4 | Information architecture</h3>
+        <p>
+          Focused on evaluating the existing MRM website structure, identifying content gaps, and understanding visitor expectations. I restructured the information architecture by organizing services, company information, and key content into logical categories. Developed sitemap, navigation hierarchy, and page-level content flows to simplify information discovery, improve usability, and create a clear foundation for a consistent, responsive, and conversion-focused website experience.
+        </p>
+
+      </div>
+
+      <!-- Process steps -->
+      <div class="max-w-4xl mx-auto px-6 mb-12">
+        <div class="reveal space-y-4">
+          <!-- Step -->
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">1</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Discover &amp; Research</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Evaluated the MRM website's content, navigation, visual consistency, and usability. Analyzed business objectives, visitor expectations, and service discoverability to identify experience gaps and opportunities to improve accessibility, brand communication, responsive design, and visitor engagement.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Website UX Audit, Stakeholder Requirements, User Interview Questionnaire, User Research Insights, Competitor Analysis, Content Inventory, Heuristic Evaluation, Usability Gap Analysis, and Research Findings.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">2</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Analyze &amp; Define</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Analyzed research findings, existing website challenges, and visitor expectations to identify key UX improvement opportunities. Defined user-focused design goals, prioritized content and navigation improvements, and aligned experience requirements with business objectives to establish a clear redesign direction.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Research Analysis, Key UX Challenges, User Needs Assessment, Heuristic Audit Findings, Competitor Benchmarking, Content Gap Analysis, Design Requirements, UX Opportunity Mapping, and Strategic Prioritization.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">3</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Ideate &amp; Structure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Translated research insights into actionable UX solutions by refining information architecture, simplifying navigation, and structuring intuitive user journeys. Focused on improving content discovery, accessibility, event engagement, and stakeholder experience while aligning with business goals.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Created a revised sitemap, information architecture, user flows, low-fidelity wireframes, and content hierarchy. Defined navigation patterns and structured user journeys for publications, events, and CCE framework discovery. </p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">4</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Design &amp; Prototype</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Transformed approved wireframes into intuitive, visually engaging interfaces with a focus on usability, consistency, and accessibility. Developed interactive prototypes to validate navigation, content hierarchy, and user interactions while aligning the visual experience with business objectives.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Designed high-fidelity responsive screens and interactive prototypes, establishing consistent UI components, visual hierarchy, and interaction patterns to deliver an intuitive and cohesive experience across devices.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">5</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Validate &amp; Refine</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Evaluated design usability, gathered stakeholder feedback, and refined interactions, layouts, and navigation to improve accessibility, consistency, and overall user experience.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Conducted usability reviews and stakeholder evaluations, refined navigation and layouts, addressed usability gaps, and incorporated feedback to improve accessibility, consistency, and overall user experience.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-100 dark:border-zinc-800">
+            <div class="step-badge shrink-0 mt-0.5">6</div>
+            <div>
+              <p class="font-display font-bold text-zinc-900 dark:text-white mb-1">Handoff &amp; Measure</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Delivered development-ready designs and documentation, ensuring smooth implementation while defining UX metrics to evaluate usability, engagement, and overall business impact.</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Deliverable: Delivered developer-ready designs, specifications, and guidelines. Collaborated on implementation, conducted design QA, and defined UX metrics to evaluate engagement, usability, and business impact.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second full-width image -->
+      <!-- <div class="max-w-5xl mx-auto px-6 mb-4">
+        <div class="reveal photo-frame w-full h-56 md:h-80 rounded-2xl">
+          <img src="images/icx-new-screen.png" alt="High-fidelity Figma screens — new dashboard layout" loading="lazy"/>
+        </div>
+         <p class="img-caption">Final hi-fi screens showing the redesigned sidebar, dashboard home, and notification workflow builder.</p> 
+      </div> -->
+
+      <!-- Before / After split -->
+      <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="reveal grid md:grid-cols-2 gap-4 image-comparison-outer">
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://xd.adobe.com/view/bea243fe-e266-4cc6-903c-acd80853126b-ebf1/?fullscreen" target="_blank">
+                <img src="images/MRM-Old.png" alt="MRM - Redefining the Carbon Circular Economy Experience" loading="lazy"/>
+              </a>
+              
+            </div>
+            <p class="img-caption mt-2">MRM - Pre-Redesign Experience</p>
+          </div>
+          <div>
+            <div class="photo-frame w-full h-52 rounded-2xl">
+              <a href="https://www.figma.com/proto/5TTjRhDHQa3DpPtxJujpoj/Portfolio-Redesign-Pages?page-id=64%3A811&node-id=113-451&viewport=23%2C1466%2C0.22&t=LP1oj8hHKtHujFJN-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=113%3A451" target="_blank">
+                <img src="images/MRM-New.png" alt="MRM - Redefining the Carbon Circular Economy Experience" loading="lazy"/>
+              </a>
+            </div>
+            <p class="img-caption mt-2">MRM - Redesigned Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-16 prose-cs">
+
+        <h2>Key design decisions</h2>
+        <h3>Simplified Navigation & Information Architecture</h3>
+        <p>
+          Restructured the website navigation and grouped related content into intuitive categories. Prioritized access to CCE initiatives, publications, events, and program information to reduce cognitive load, simplify exploration, and create seamless user journeys across the platform.
+          <br />
+          <b>Expected impact:</b> Faster content discovery, reduced navigation friction, and improved user engagement.
+        </p>
+        
+
+        <h3>Interactive Circular Carbon Economy Framework</h3>
+        <p>
+          Transformed complex carbon management concepts into an engaging visual framework highlighting Reduce, Reuse, Recycle, and Remove. Introduced clearer content hierarchy and interactive exploration to improve understanding of sustainability initiatives and program objectives.
+          <br />
+          <b>Expected impact:</b> Improved framework engagement, knowledge retention, and sustainability awareness.
+        </p>
+
+        <h3>Enhanced Event Discovery & Participation</h3>
+        <p>
+          Redesigned event presentation with structured content, compelling visuals, clear event details, and prominent calls to action. Simplified event discovery pathways to help policymakers, industry leaders, and stakeholders identify relevant opportunities for participation.
+          <br />
+          <b>Expected impact:</b> Higher event visibility, increased participation, and stronger stakeholder connections.
+        </p>
+
+        <h3>Improved Publications & Knowledge Accessibility</h3>
+        <p>
+          Organized research publications, sustainability insights, and program resources into structured content sections. Improved visual hierarchy, categorization, and navigation pathways to help users quickly locate relevant knowledge and explore valuable sustainability information.
+          <br />
+          <b>Expected impact:</b> Increased resource views, improved knowledge sharing, and greater content engagement.
+        </p>
+
+        <h3>Immersive Visual Storytelling & Brand Identity</h3>
+        <p>
+          Introduced immersive imagery, modern typography, consistent visual patterns, and meaningful whitespace to communicate Saudi Arabia's sustainability vision. Replaced dense content presentation with engaging storytelling that strengthens institutional identity and digital credibility.
+          <br />
+          <b>Expected impact:</b> Stronger brand credibility, deeper user engagement, and improved global visibility.
+        </p>
+
+        <h3>Clear Stakeholder Engagement & Conversion Pathways</h3>
+        <p>
+          Strengthened calls to action and contact pathways to encourage collaboration and stakeholder inquiries. Positioned engagement opportunities within relevant content journeys, helping organizations, researchers, and industry partners connect with the CCE National Program.
+          <br />
+          <b>Expected impact:</b> More qualified inquiries, stronger partnerships, and improved stakeholder conversions.
+        </p>
+
+        <h3>Consistent, Accessible & Responsive User Experience</h3>
+        <p>
+          Established consistent UI patterns, readable typography, improved spacing, and scalable layouts to create a cohesive digital experience. Prioritized accessibility and responsive design principles to support diverse audiences across devices and improve usability.
+          <br />
+          <b>Expected impact:</b> Improved accessibility, reduced usability friction, and broader audience engagement.
+        </p>
+
+        <h2>Results</h2>
+        <p>
+          The redesigned CCE website improved content discoverability, simplified navigation, and created a more intuitive, accessible user experience. The design aimed to increase user engagement, strengthen stakeholder collaboration, and support global awareness of circular carbon economy initiatives.
+        </p>
+        
+        <ul>
+          <li><strong>Improved User Engagement:</strong> Created intuitive navigation and immersive visual experiences, targeting a 35% increase in stakeholder engagement and deeper interaction with sustainability initiatives.</li>
+          <li><strong>Enhanced Content Discoverability:</strong> Restructured publications, research, and program information to support 40% growth in resource views and faster access to relevant knowledge.</li>
+          <li><strong>Increased Event Participation:</strong> Improved event visibility, content hierarchy, and registration pathways, targeting a 30% increase in event-related interactions and stronger stakeholder participation.</li>
+          <li><strong>Strengthened Stakeholder Conversions:</strong> Introduced prominent CTAs and streamlined contact journeys, targeting a 45% increase in qualified inquiries and partnership opportunities.</li>
+          <li><strong>Expanded Global Visibility:</strong> Established a modern digital identity and clearer sustainability storytelling, supporting a targeted 50% increase in international organic traffic and stronger institutional credibility.</li>
+          <li><strong>Reduced User Experience Friction:</strong> Simplified information architecture, standardized UI patterns, and improved accessibility, targeting a 25% reduction in bounce rate and more efficient user journeys.</li>
+        </ul>
+
+        <blockquote>
+          <p>"I connected user needs with business objectives, turning complex information into intuitive digital experiences. My strategic design decisions created opportunities for higher engagement, increased event participation, stronger stakeholder conversions, and greater global reach—positioning UX as a driver of long-term business growth rather than just visual improvement."</p>
+        </blockquote>
+
+        <h2>Reflections</h2>
+        <p>As a UX/Product Designer, I focused on bridging user needs with organizational goals by identifying usability gaps, restructuring information architecture, and defining intuitive user journeys. My key design contributions included simplifying complex sustainability content, improving navigation, enhancing event and publication discovery, and introducing engaging visual storytelling to strengthen stakeholder engagement.</p>
+        <p>I approached each design decision with a strategic mindset, balancing usability, accessibility, scalability, and business value. This project reinforced my ability to translate complex requirements into meaningful digital experiences that support global visibility, institutional credibility, and long-term organizational growth.</p>
+
+        <hr/>
+        <p><em>Interested in a similar engagement? <a href="index.html#contact">Get in touch</a> — I'm available for new projects.</em></p>
+
+      </div>
+    </article>
+
+    <!-- ═══ MORE PROJECTS ═══ -->
+    <section class="bg-zinc-50 dark:bg-zinc-900/50 py-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white">More projects</h2>
+          <a href="projects.html" class="text-sm font-medium text-accent nav-link hidden md:block">View all →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/CompanyTrak-Thumbnail.png" alt="Stratasys Event - Redesigning the Digital Event Experience" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+              </div>
+              <a href="companytrak.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">CompanyTRAK: Smarter Contact Tracing for Workplaces</h3>
+              </a>
+              <a href="companytrak.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/MIB.png" alt="Crafting a Premium Digital Experience for Shankar Distillers" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Landing page</span>
+              </div>
+              <a href="varchas.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Varchas - Elevating the Premium Whisky Digital Experience</h3>
+              </a>
+              <a href="varchas.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+          <article class="reveal card-h group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+            <div class="photo-frame w-full h-44">
+              <img src="images/icx-thumbnail.png" alt="iConnectX - Designing Connected Experiences For Nonprofits" loading="lazy"/>
+            </div>
+            <div class="p-5">
+              <div class="flex gap-2 mb-2">
+                <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">SaaS</span>
+              </div>
+              <a href="icx-case-study.html">
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">iConnectX - Designing Connected Experiences For Nonprofits</h3>
+              </a>
+              <a href="icx-case-study.html" class="text-sm font-medium text-accent nav-link">View project →</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="text-center mt-8 md:hidden">
+          <a href="projects.html" class="text-sm font-medium text-accent">View all projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <p class="text-xs font-medium text-accent tracking-widest uppercase mb-4">Ready to start?</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-4">Got a similar project?</h2>
+            <p class="text-zinc-400 max-w-md mx-auto mb-8">I'm available for new projects. Tell me about what you're building and let's see if we're a good fit.</p>
+            <a href="index.html#contact" class="inline-flex items-center gap-2 btn-primary bg-accent text-white font-medium px-8 py-3.5 rounded-full hover:bg-accent-light transition-colors">
+              Start a project →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="border-t border-zinc-100 dark:border-zinc-900">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-zinc-400">&copy; <span id="yr"></span> Kaliprasaad Portfolio. All rights reserved. </p>
+      <!--Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" class="font-bold">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" class="font-bold">ThemeWagon</a></p> -->
+    <p class="text-xs text-zinc-500">Built with
+      <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Tailwind CSS</a>
+      &amp;
+      <a href="https://alpinejs.dev" rel="noopener noreferrer" target="_blank" class="hover:text-accent transition-colors">Alpine.js</a>
+    </p>
+  </div>
+</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
